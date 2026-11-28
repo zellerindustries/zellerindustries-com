@@ -109,8 +109,9 @@
   }
 }
 
+/* Reserve room under the content only on pages that render the fixed bar */
 @media (max-width: 767.98px) {
-  body {
+  body:has(#bottom-bar) {
     padding-bottom: calc(6.5rem + env(safe-area-inset-bottom));
   }
 }
