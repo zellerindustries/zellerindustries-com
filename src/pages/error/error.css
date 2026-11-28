@@ -1,4 +1,5 @@
-@import '../../styles/root.css';
+@import url('../../styles/root.css');
+@import url('../../styles/fonts.css');
 
 /* Base Resets using Zeller design tokens */
 *,
@@ -26,10 +27,9 @@ body {
   top: -100px;
   left: var(--spacing-md);
   background: var(--color-primary);
-  color: var(--color-text-inverse);
+  color: var(--color-text-on-primary);
   padding: var(--spacing-xs) var(--spacing-md);
   text-decoration: none;
-  border-radius: var(--radius-sm);
   z-index: 100;
   transition: top var(--transition-fast);
 }
@@ -62,21 +62,22 @@ body {
   border: 0;
 }
 
-/* Typography */
+/* Typography: the status code is the page's one loud element, set huge in Oxanium. */
 #error-code {
   font-family: var(--font-secondary);
-  font-size: var(--font-size-xl);
+  font-size: clamp(5rem, 28vw, 9rem);
   font-weight: var(--font-weight-bold);
   line-height: 1;
-  color: var(--color-error);
+  letter-spacing: -0.02em;
+  color: var(--clr-primary-text);
 }
 
 #heading {
-  font-family: var(--font-primary);
+  font-family: var(--font-secondary);
   font-size: var(--font-size-lg);
   font-weight: var(--font-weight-bold);
-  letter-spacing: -0.02em;
-  line-height: 1.4;
+  text-transform: uppercase;
+  line-height: var(--line-height-heading);
 }
 
 #description {
@@ -84,30 +85,43 @@ body {
   font-size: var(--font-size-sm);
 }
 
-/* Navigation & Button Styling */
+/* Navigation & Button Styling: the primary button of the main site, restated because this page loads only root.css. */
 #navigation {
   margin-top: var(--spacing-sm);
 }
 
 .button {
-  display: inline-block;
-  background-color: var(--clr-primary-cta);
-  color: var(--color-text-inverse);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  background-color: var(--color-primary);
+  color: var(--color-text-on-primary);
   font-family: var(--font-primary);
-  font-weight: var(--font-weight-regular);
+  font-weight: var(--font-weight-semibold);
   font-size: var(--font-size-sm);
-  padding: var(--spacing-sm) var(--spacing-lg);
-  border-radius: var(--radius-sm);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: var(--spacing-xs) var(--spacing-md);
+  border: var(--rule-width) solid transparent;
+  box-shadow: var(--shadow-hard);
   text-decoration: none;
-  transition: background-color var(--transition-fast);
-}
-
-.button:hover {
-  background-color: var(--color-primary-hover);
+  transition:
+    background-color var(--transition-fast),
+    box-shadow var(--transition-fast),
+    transform var(--transition-fast);
 }
 
 .button:active {
-  background-color: var(--clr-primary-light);
+  box-shadow: var(--shadow-hard-pressed);
+  transform: translate(2px, 2px);
+}
+
+/* Forced-colors mode drops fills and shadows; keep an edge that can show. */
+@media (forced-colors: active) {
+  .button {
+    border-color: ButtonText;
+  }
 }
 
 /* Focus Indicator for Keyboard Navigation */
@@ -115,4 +129,22 @@ a:focus-visible,
 #main:focus-visible {
   outline: 2px solid var(--color-primary);
   outline-offset: 4px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .button:hover {
+    background-color: var(--color-primary-hover);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
+
+  .button:active {
+    transform: none;
+  }
 }

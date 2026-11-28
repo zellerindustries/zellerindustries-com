@@ -3,7 +3,7 @@
 ===================================================== */
 
 #referral-hero {
-  background: radial-gradient(circle at 50% 0%, rgba(204, 102, 0, 0.1) 0%, transparent 60%);
+  border-bottom: var(--rule);
 }
 
 /* Content wrapper, mirrors .footer-container's centering formula */
@@ -22,8 +22,7 @@
   margin-bottom: var(--spacing-sm);
   padding: var(--space-2xs) var(--spacing-sm);
   background-color: var(--color-surface);
-  border: var(--clr-element-border);
-  border-radius: 9999px;
+  border: var(--rule);
   color: var(--clr-primary-text);
   font-size: var(--font-size-sm);
   font-weight: var(--font-weight-bold);
@@ -53,14 +52,15 @@
   width: 2.5rem;
   height: 2.5rem;
   background-color: var(--color-primary);
-  color: var(--color-text-inverse);
-  font-weight: bold;
-  border-radius: 6px;
+  color: var(--color-text-on-primary);
+  font-family: var(--font-secondary);
+  font-weight: var(--font-weight-bold);
   margin-bottom: 1rem;
 }
 
 /* Stili specifici Card Tier */
 .tier-card {
+  background-color: var(--color-bg);
   text-align: center;
   position: relative;
   display: flex;
@@ -98,7 +98,7 @@
   padding: 0;
   margin: 0;
   font-size: 0.9rem;
-  border-top: 1px solid var(--color-border);
+  border-top: var(--rule-thin);
   padding-top: 1rem;
 }
 

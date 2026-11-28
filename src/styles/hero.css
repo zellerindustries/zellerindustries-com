@@ -3,8 +3,8 @@
    ========================================================================== */
 
 #hero {
-  background: var(--glow-primary);
   padding: var(--spacing-lg) var(--spacing-md);
+  border-bottom: var(--rule);
   display: flex;
   justify-content: center;
   align-items: center;
@@ -66,6 +66,22 @@
 }
 
 /* --- Home hero: "Come lavoriamo" card (right column) --- */
+/* The panel is a ruled column beside the hero text on desktop (a top rule when
+   stacked), not a boxed card. */
+.card.hero-process {
+  padding: var(--spacing-md) 0 0;
+  border: 0;
+  border-top: var(--rule);
+}
+
+@media (min-width: 1024px) {
+  .card.hero-process {
+    padding: 0 0 0 var(--spacing-md);
+    border-top: 0;
+    border-inline-start: var(--rule);
+  }
+}
+
 .hero-process .card-title {
   text-align: start;
   margin: 0;
@@ -76,7 +92,7 @@
   counter-reset: step;
   display: flex;
   flex-direction: column;
-  gap: var(--spacing-sm);
+  gap: 0;
 }
 
 /* The number is decoration: the ol already announces the position. */
@@ -86,10 +102,12 @@
   grid-template-columns: 2rem minmax(0, 1fr);
   gap: var(--spacing-xs);
   align-items: baseline;
+  padding-block: var(--spacing-sm);
+  border-top: var(--rule-thin);
 }
 
 .hero-process li::before {
-  content: counter(step, decimal-leading-zero);
+  content: counter(step, decimal-leading-zero) / '';
   font-size: var(--font-size-xs);
   font-weight: var(--font-weight-semibold);
   letter-spacing: 0.08em;

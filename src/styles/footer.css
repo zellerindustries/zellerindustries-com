@@ -16,9 +16,9 @@ footer > * {
 }
 
 #site-footer {
-  background-color: var(--color-surface);
+  background-color: var(--color-bg);
   color: var(--color-text-muted);
-  border-top: var(--clr-element-border);
+  border-top: var(--rule);
   font-size: var(--font-size-sm);
   line-height: 1.6;
 }
@@ -76,13 +76,24 @@ footer > * {
    HEADINGS & LINKS
    -------------------------------------------------------------------------- */
 
+/* Column titles share the .eyebrow label look. */
 .footer-title {
   margin-bottom: var(--spacing-xs);
-  color: var(--color-text);
-  font-size: var(--font-size-base);
+  color: var(--color-text-muted);
+  font-family: var(--font-secondary);
+  font-size: var(--font-size-sm);
   font-weight: var(--font-weight-semibold);
-  letter-spacing: 0.02em;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
   text-align: start;
+}
+
+.footer-links li {
+  border-top: var(--rule-thin);
+}
+
+.footer-links li:last-child {
+  border-bottom: var(--rule-thin);
 }
 
 .footer-links {
@@ -92,7 +103,7 @@ footer > * {
 }
 
 .footer-links a {
-  display: inline-flex;
+  display: flex;
   align-items: center;
   min-height: 44px;
   color: var(--color-text-muted);

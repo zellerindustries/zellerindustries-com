@@ -4,20 +4,20 @@
    ========================================================= */
 
 /*
-   LOCAL OVERRIDES: We explicitly abandon global --color-* variables here
-   to prevent dark text from bleeding into dark backgrounds. Declared on
-   body (not #legal-document) so body's own background-color below can
-   see them too — custom properties only inherit downward, and
-   #legal-document is a child of body, not an ancestor.
+   LOCAL ALIASES: document-scoped names for the global tokens, so the legal
+   pages follow the same palette (and its light and high-contrast modes) as the
+   rest of the site. Declared on body (not #legal-document) so body's own
+   background-color below can see them too — custom properties only inherit
+   downward, and #legal-document is a child of body, not an ancestor.
 */
 body {
-  --doc-bg-main: #0b1320;
-  --doc-surface: #111a2c; /* Card/nav background, one step lighter than doc-bg-main */
-  --doc-text-main: #f1f5f9; /* Bright off-white for body text */
-  --doc-text-muted: #94a3b8;
-  --doc-primary: #fb923c; /* Readable orange for headings */
-  --doc-accent: #38bdf8; /* Bright cyan for counters & links */
-  --doc-border: rgba(255, 255, 255, 0.1);
+  --doc-bg-main: var(--color-bg);
+  --doc-surface: var(--color-surface);
+  --doc-text-main: var(--color-text);
+  --doc-text-muted: var(--color-text-muted);
+  --doc-primary: var(--clr-primary-text); /* Readable orange for headings */
+  --doc-accent: var(--clr-link); /* Link colour for counters & links */
+  --doc-border: var(--rule-thin);
 
   background-color: var(--doc-bg-main);
 }
@@ -48,6 +48,7 @@ body {
   -webkit-font-smoothing: antialiased;
   overflow-wrap: break-word; /* long emails/URLs wrap instead of overflowing at narrow widths */
 }
+
 #legal-document *,
 #legal-document *::before,
 #legal-document *::after {
@@ -63,28 +64,13 @@ body {
   max-width: var(--legal-max-width);
 }
 
-/* Subtly glows behind the article container */
-#legal-document > article::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: radial-gradient(circle at top right, rgba(251, 146, 60, 0.12), transparent 70%);
-  opacity: 0.5;
-  z-index: 0;
-}
-
 /* Table of Contents / Navigation Index Box */
 #legal-document > nav {
   max-width: var(--legal-max-width);
   margin: 0 auto 2rem auto;
   background: var(--doc-surface);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  border: 1px solid var(--doc-border);
+  border: var(--rule);
   padding: 1.5rem;
-  border-radius: 6px;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
   position: relative;
   z-index: 1;
 }
@@ -96,7 +82,8 @@ body {
 #legal-document article h1,
 #legal-document article h2,
 #legal-document article h3 {
-  font-family: inherit;
+  font-family: var(--font-secondary);
+  text-transform: uppercase;
   color: var(--doc-text-main);
   font-weight: 700;
   letter-spacing: -0.01em;
@@ -108,14 +95,14 @@ body {
 
 /* Document Main Header (First h1 inside the article) */
 #legal-document article > h1:first-of-type {
-  font-family: var(--font-secondary, inherit);
+  font-family: var(--font-secondary);
   font-size: 2rem;
   text-align: center;
   text-transform: uppercase;
   margin-top: 0;
   margin-bottom: 2.5rem;
   padding-bottom: 1rem;
-  border-bottom: 3px solid var(--doc-primary);
+  border-bottom: var(--rule);
 }
 
 /* Document Metadata / Subtitle */
@@ -149,10 +136,8 @@ body {
 
 /* Semantic defined terms via custom boolean attribute selector */
 #legal-document [data-legal-term] {
-  background: rgba(251, 146, 60, 0.15);
-  border-bottom: 2px solid var(--doc-primary);
+  border-bottom: var(--rule);
   padding: 2px 6px;
-  border-radius: 4px;
   color: var(--doc-text-main);
   font-weight: 700;
 }
@@ -177,8 +162,7 @@ body {
   margin-bottom: 1.5rem;
   padding: 1.5rem;
   background: var(--doc-surface);
-  border: 1px solid var(--doc-border);
-  border-radius: 6px;
+  border: var(--rule);
 }
 
 /* Automatic prepending of "Article X — " to section titles (h2) */
@@ -190,7 +174,7 @@ body {
 
 #legal-document .legal-body > section > h2 {
   font-size: 1.25rem;
-  border-bottom: 1px solid var(--doc-border);
+  border-bottom: var(--doc-border);
   padding-bottom: 0.75rem;
   margin-top: 0;
   margin-bottom: 1rem;
@@ -259,11 +243,10 @@ body {
 
 /* Critical Alert Notices */
 #legal-document aside[data-type='alert'] {
-  background: rgba(153, 72, 7, 0.25);
-  border: 1px solid var(--color-primary-hover);
-  border-left: 4px solid var(--doc-primary);
+  background: var(--doc-surface);
+  border: var(--rule);
+  border-left: 8px solid var(--color-primary);
   padding: 1rem;
-  border-radius: 4px;
   margin: 1rem 0;
   position: relative;
   z-index: 1;
@@ -274,15 +257,13 @@ body {
   color: var(--doc-text-main);
 }
 
-/* Informative / Decorative Glow Blocks */
+/* Informative notice */
 #legal-document aside[data-type='info'] {
-  background: rgba(0, 102, 153, 0.25);
-  border: 1px solid #33b5e5;
-  border-left: 4px solid var(--doc-accent);
+  background: var(--doc-surface);
+  border: var(--rule);
+  border-left: 8px solid var(--doc-accent);
   padding: 1rem;
-  border-radius: 4px;
   margin: 1rem 0;
-  box-shadow: 0 0 15px rgba(0, 102, 153, 0.2);
 }
 
 /* Anchor Links within Legal Frameworks */
@@ -291,14 +272,14 @@ body {
   text-decoration: underline;
   text-underline-offset: 4px;
   font-weight: 600;
-  transition: color 0.15s ease;
+  transition: color var(--transition-fast);
 }
 
 /* Hover-only effect is gated behind (hover: hover) so tapping a link on a
    touch device doesn't leave it visually stuck in its hover state. */
 @media (hover: hover) and (pointer: fine) {
   #legal-document a:hover {
-    color: #7dd3fc;
+    color: var(--color-text);
   }
 }
 
@@ -307,9 +288,8 @@ body {
 }
 
 #legal-document a:focus-visible {
-  outline: 2px solid var(--doc-accent);
+  outline: 2px solid var(--color-focus);
   outline-offset: 2px;
-  border-radius: 4px;
 }
 
 /* =========================================================
@@ -322,7 +302,7 @@ body {
   gap: 2.5rem;
   margin-top: 3rem;
   padding-top: 1.5rem;
-  border-top: 2px dashed rgba(255, 255, 255, 0.2);
+  border-top: var(--rule);
   position: relative;
   z-index: 1;
 }
@@ -339,7 +319,7 @@ body {
   display: block;
   margin-top: 3rem;
   margin-bottom: 0.25rem;
-  border-bottom: 1px solid var(--doc-text-muted);
+  border-bottom: var(--rule-thin);
 }
 
 #legal-document article > footer > div > span {

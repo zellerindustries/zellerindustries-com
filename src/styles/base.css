@@ -28,6 +28,11 @@ ul.reset {
   margin: 0;
 }
 
+/* Each page's section numbers (see .section-head h2::before in typography.css) start from zero. */
+main {
+  counter-reset: section;
+}
+
 .icon {
   color: var(--color-primary);
   flex-shrink: 0;
