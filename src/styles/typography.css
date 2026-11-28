@@ -3,7 +3,7 @@
 ------------------------------ */
 ::selection {
   background-color: var(--color-primary);
-  color: var(--color-text-inverse);
+  color: var(--color-text-on-primary);
 }
 
 body {
@@ -14,7 +14,7 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* Links: --clr-link clears 4.5:1 on the navy surfaces; hover and focus shift
+/* Links: --clr-link clears 4.5:1 on the dark surfaces; hover and focus shift
    to the body text colour. Components set their own link colours. */
 a {
   color: var(--clr-link);
@@ -35,36 +35,37 @@ a:focus-visible {
   }
 }
 
-/* Fixed heading scale: h1 bold, h2 and h3 semibold. */
-h1 {
+/* Headings: Oxanium bold, uppercase, tight leading. anywhere + hyphens let long
+   uppercase words wrap instead of overflowing narrow screens. */
+h1,
+h2,
+h3 {
   font-family: var(--font-secondary);
-  font-size: clamp(1.875rem, 4vw, 3rem);
   font-weight: var(--font-weight-bold);
-  line-height: var(--line-height-heading);
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+  hyphens: auto;
   text-wrap: balance;
+}
+
+h1 {
+  font-size: clamp(1.875rem, 4vw, 3rem);
+  line-height: 1;
+  letter-spacing: -0.01em;
 }
 
 h2 {
-  font-family: var(--font-secondary);
   font-size: clamp(1.5rem, 3vw, 2.25rem);
-  font-weight: var(--font-weight-semibold);
-  line-height: var(--line-height-heading);
+  line-height: 1;
   color: var(--color-text);
   text-align: center;
-  text-wrap: balance;
   margin-bottom: var(--spacing-md);
-  /* A long single-word heading (e.g. "Collaboratori") at this size can be
-     wider than narrow viewports; break it instead of overflowing. */
-  overflow-wrap: break-word;
 }
 
 h3 {
-  font-family: var(--font-secondary);
   font-size: var(--font-size-md);
-  font-weight: var(--font-weight-semibold);
   line-height: var(--line-height-heading);
   color: var(--color-text);
-  text-wrap: balance;
 }
 
 p {
@@ -77,11 +78,23 @@ p {
 
 /* Small uppercase label above a heading. */
 .eyebrow {
-  font-size: var(--font-size-xs);
+  font-family: var(--font-secondary);
+  font-size: var(--font-size-sm);
   font-weight: var(--font-weight-semibold);
   text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--clr-primary-text);
+  letter-spacing: 0.14em;
+  color: var(--color-text-muted);
+}
+
+/* Section numbering: each section title prints the next number, the hero eyebrow
+   is fixed at 00. The empty alt text keeps screen readers from reading it. */
+.section-head h2::before {
+  counter-increment: section;
+  content: '[ ' counter(section, decimal-leading-zero) ' ] ' / '';
+}
+
+.hero-content .eyebrow::before {
+  content: '[ 00 ] ' / '';
 }
 
 /* Intro paragraph under a heading, capped to a readable measure. */

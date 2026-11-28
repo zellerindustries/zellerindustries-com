@@ -1,9 +1,10 @@
 /* ------------------------------
    HEADER & NAVIGATION (ID-BASED)
 ------------------------------ */
+/* Solid surface (no blur or translucency) closed by a hard rule. */
 #site-header {
-  background-color: var(--color-surface);
-  border-bottom: var(--clr-element-border);
+  background-color: var(--color-bg);
+  border-bottom: var(--rule);
   position: sticky;
   top: 0;
   z-index: 999;
@@ -12,10 +13,10 @@
 #header-container {
   max-width: var(--max-width);
   margin: 0 auto;
-  padding: var(--spacing-sm) var(--spacing-md);
+  padding: 0 var(--spacing-md);
   display: flex;
   justify-content: space-between;
-  align-items: center;
+  align-items: stretch;
 }
 
 /* ------------------------------
@@ -23,47 +24,76 @@
 ------------------------------ */
 #main-nav ul {
   display: flex;
-  align-items: center;
-  gap: var(--spacing-md);
+  align-items: stretch;
+  height: 100%;
+  gap: 0;
   list-style: none; /* Ensures no default bullets disrupt layout */
   margin: 0;
   padding: 0;
 }
 
-/* Sentence case, medium weight: the same type treatment as the buttons. */
+#main-nav li {
+  display: flex;
+}
+
+/* Nav items are full-height cells split by a hard rule: Oxanium, uppercase, tracked. */
 #main-nav a {
-  font-size: 1rem;
-  font-weight: var(--font-weight-medium);
+  font-family: var(--font-secondary);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
   color: var(--color-text);
   text-decoration: none;
   transition: color var(--transition-fast);
 }
 
-/* Plain nav links: a 44px touch target that fits inside the 48px logo row. */
-#main-nav li > a:not(.btn) {
+/* Every cell is at least a 44px touch target. */
+#main-nav li > a {
   display: flex;
   align-items: center;
   min-height: 44px;
+  padding: 0 var(--spacing-md);
+  border-inline-start: var(--rule);
 }
 
-/* Current page: text colour and an underline, so it is not colour alone.
-   The Contatti item is a standard .btn.secondary and keeps its own look. */
+/* Current page: inverted cell, so it is not colour alone. */
 #main-nav a[aria-current='page']:not(.btn) {
-  color: var(--color-text);
-  text-decoration: underline;
-  text-decoration-thickness: 2px;
-  text-underline-offset: 6px;
+  background-color: var(--color-text);
+  color: var(--color-bg);
 }
 
+/* Contatti is a .btn.secondary: here it becomes the orange cell, scoped to the header
+   so the shared button styles stay untouched. */
+#main-nav a.btn.secondary {
+  background: var(--color-primary);
+  color: var(--color-text-on-primary);
+  border-radius: 0;
+  border-block: 0;
+  border-inline-end: 0;
+  box-shadow: none;
+  transform: none;
+}
+
+/* Focus ring sits inside the cell; its colour is picked per fill to keep 3:1. */
 #main-nav a:focus-visible {
   outline: 2px solid var(--color-focus);
-  outline-offset: 2px;
+  outline-offset: -4px;
+}
+
+#main-nav a[aria-current='page']:not(.btn):focus-visible {
+  outline-color: var(--color-bg);
+}
+
+#main-nav a.btn.secondary:focus-visible {
+  outline-color: var(--color-text-on-primary);
 }
 
 /* ------------------------------
    BRAND LOGO
 ------------------------------ */
 #brand {
+  padding-block: var(--spacing-sm);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -92,7 +122,8 @@
 #nav-toggle-label {
   display: none;
   cursor: pointer;
-  padding: var(--spacing-sm) 0;
+  padding: 0 var(--spacing-sm);
+  border-inline-start: var(--rule);
   color: var(--color-text);
   font-size: 2rem;
   transition: color var(--transition-fast);
@@ -121,7 +152,7 @@
 
   #nav-toggle:focus-visible ~ #nav-toggle-label {
     outline: 2px solid var(--color-focus);
-    outline-offset: 2px;
+    outline-offset: -4px;
   }
 
   #main-nav {
@@ -138,10 +169,19 @@
    doesn't leave it visually stuck in its hover state)
 ------------------------------ */
 @media (hover: hover) and (pointer: fine) {
-  #main-nav a:not(.btn):hover {
-    color: var(--clr-primary-text);
-    text-decoration: underline;
-    text-underline-offset: 6px;
+  #main-nav a:not(.btn):not([aria-current='page']):hover {
+    background-color: var(--color-text);
+    color: var(--color-bg);
+  }
+
+  /* A hovered cell turns cream, so a focus ring on it flips to the page background. */
+  #main-nav a:not(.btn):hover:focus-visible {
+    outline-color: var(--color-bg);
+  }
+
+  #main-nav a.btn.secondary:hover {
+    background: var(--color-primary-hover);
+    color: var(--color-text-on-primary);
   }
 
   #nav-toggle-label:hover {

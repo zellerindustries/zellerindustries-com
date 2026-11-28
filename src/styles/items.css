@@ -1,7 +1,8 @@
 /* ==========================================================================
    ZELLER INDUSTRIES — Items
-   Content items (services, reusable bases, recent works): raised panels with an
-   edge highlight and an orange icon badge. .card stays for the hero process panel.
+   Content items (services, reusable bases, recent works): flat blocks split by a
+   thin rule, with a ruled icon cell. Items holding a screenshot get a ruled
+   frame and the orange offset shadow. .card stays for the hero process panel.
    ========================================================================== */
 
 .item {
@@ -10,17 +11,20 @@
   gap: var(--spacing-xs);
   min-width: 0;
   padding: var(--spacing-md);
-  background: var(--color-surface);
-  border: var(--clr-element-border);
-  border-radius: var(--radius-md);
-  box-shadow: var(--edge-highlight), var(--shadow-md);
+  border: 0;
+  border-top: var(--rule-thin);
   transition:
     border-color var(--transition-base),
-    transform var(--transition-base),
     box-shadow var(--transition-base);
 }
 
-/* Orange badge: tinted fill, orange glyph. Decorative, the heading names the item. */
+/* Recent work: the screenshot makes the item a framed card with the accent shadow. */
+.item:has(img) {
+  border: var(--rule);
+  box-shadow: var(--shadow-accent);
+}
+
+/* Square ruled cell with an orange glyph. Decorative, the heading names the item. */
 .item-icon {
   display: inline-flex;
   align-items: center;
@@ -30,9 +34,7 @@
   margin-bottom: var(--spacing-xs);
   font-size: 1.35rem;
   color: var(--clr-primary-text);
-  background: color-mix(in srgb, var(--color-primary) 16%, transparent);
-  border: 1px solid color-mix(in srgb, var(--color-primary) 40%, transparent);
-  border-radius: var(--radius-sm);
+  border: var(--rule);
 }
 
 /* Global p centres and uses auto margins; items read left-aligned. */
@@ -66,7 +68,6 @@
   width: 100%;
   height: auto;
   display: block;
-  border-radius: var(--radius-sm);
   margin-bottom: var(--spacing-xs);
 }
 
@@ -78,12 +79,11 @@
 
 @media (hover: hover) and (pointer: fine) {
   .item:hover {
+    border-top-color: var(--color-primary);
+  }
+
+  .item:has(img):hover {
     border-color: var(--color-primary);
-    transform: translateY(-3px);
-    box-shadow:
-      var(--edge-highlight),
-      var(--shadow-lg),
-      0 0 24px color-mix(in srgb, var(--color-primary) 22%, transparent);
   }
 
   .item :is(h2, h3) a:hover {

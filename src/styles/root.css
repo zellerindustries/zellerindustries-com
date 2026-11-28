@@ -9,15 +9,15 @@
 :root {
   color-scheme: dark;
 
-  /* Colors */
-  --color-bg: #0b0b0c; /* Near-black: orange is the main colour, blue is contrast only. */
+  /* Colors: orange is the accent, near-black is the ground. */
+  --color-bg: #0b0b0c;
   --color-bg-alt: #111113;
   --color-surface: #171719;
   --color-text: #efece7;
   --color-text-muted: #b0aca6;
-  /* Text drawn on top of primary/accent fills — stays white in every color-scheme branch. */
-  --color-text-inverse: #ffffff;
   --color-primary: #cc6600;
+  /* Text on orange fills, every mode. */
+  --color-text-on-primary: #0b0b0c;
   --color-primary-hover: #e67300;
   --color-accent: #006699;
   --color-accent-hover: #0088cc;
@@ -57,13 +57,21 @@
   --spacing-section: var(--spacing-xl);
 
   /* Shape and effects */
-  --radius-sm: 8px;
-  --radius-md: 20px;
-  --radius-lg: 32px;
+  --radius-sm: 0;
+  --radius-md: 0;
+  --radius-lg: 0;
   --radius-pill: 999px;
   --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.2);
   --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.3);
   --shadow-lg: 0 12px 24px rgba(0, 0, 0, 0.35);
+  /* Brutalist rules and hard offset shadows; --shadow-offset is the space to reserve beside a shadowed element. */
+  --rule-width: 2px;
+  --rule: var(--rule-width) solid var(--color-text);
+  --rule-thin: 1px solid var(--clr-line);
+  --shadow-hard: 6px 6px 0 var(--color-text);
+  --shadow-hard-pressed: 4px 4px 0 var(--color-text);
+  --shadow-accent: 8px 8px 0 var(--color-primary);
+  --shadow-offset: 6px;
   --transition-fast: 0.2s var(--ease);
   --transition-base: 0.3s var(--ease);
 
@@ -75,15 +83,8 @@
   /* Golden ratio */
   --ratio: 1.618;
 
-  /* Darker than --color-primary specifically for white-text CTA button fills —
-     --color-primary itself fails WCAG AA (3.84:1) with white text at these sizes. */
   --clr-primary-light: #ff8533;
-  --clr-primary-cta: #a65200;
-  --clr-primary-cta-hover: #9c4e00;
   /* Orange, link and hairline tokens for text and borders on the black surfaces. */
-  /* Depth: warm glow behind the hero and raised-card edge highlight. */
-  --glow-primary: radial-gradient(60% 60% at 50% 0%, rgba(255, 133, 51, 0.16), transparent 70%);
-  --edge-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.06);
   --clr-primary-text: #ff9d4d;
   --clr-link: #8ccdee;
   --clr-line: #7d7a76;
@@ -92,11 +93,11 @@
   --clr-error-text: #ff8a80;
   --clr-success-text: #81c784;
 
-  --clr-element-border: 1px solid var(--color-border);
+  --clr-element-border: var(--rule);
 
-  /* REFERRAL TIERS — readable against the dark --color-surface card; light
+  /* REFERRAL TIERS — readable against the dark --color-bg page; light
      mode needs darker variants (see prefers.css) since these sit on a
-     light card there too. */
+     light page there too. */
   --clr-tier-bronze: #c28851;
   --clr-tier-silver: #d1d3d4;
   --clr-tier-gold: #f2c700;

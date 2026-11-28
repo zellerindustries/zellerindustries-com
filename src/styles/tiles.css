@@ -5,7 +5,6 @@
 /* Core Tile Base. Nothing on a tile changes state, so it has no transition. */
 .tile {
   padding: var(--spacing-xs);
-  border-radius: var(--radius-sm);
   line-height: 1;
   display: inline-flex;
   align-items: center;
@@ -18,11 +17,10 @@
    COLOR & STYLE VARIANTS
 ------------------------------ */
 
-/* Quiet badge: raised surface, readable tint of the accent as text colour.
+/* Square cell: 2px rule, readable tint of the accent as text colour.
    Both variants share it, so no saturated fill is left. */
 .tile.base,
 .tile.primary {
-  border: var(--clr-element-border);
-  background-color: var(--clr-surface-hover);
+  border: var(--rule);
   color: var(--clr-primary-text);
 }

@@ -7,8 +7,8 @@ form {
 }
 
 fieldset {
-  border: var(--clr-element-border);
-  border-radius: var(--radius-md);
+  border: var(--rule);
+  border-radius: 0;
   padding: var(--spacing-md);
   background-color: var(--color-surface);
   display: flex;
@@ -19,17 +19,21 @@ fieldset {
 legend {
   font-family: var(--font-secondary);
   font-size: var(--font-size-sm);
-  font-weight: var(--font-weight-semibold);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
   color: var(--clr-primary-text);
   padding: 0 var(--spacing-sm);
   background-color: var(--color-bg);
-  border-radius: var(--radius-sm);
+  border-radius: 0;
 }
 
 label {
-  font-family: var(--font-primary);
-  font-size: var(--font-size-base);
-  font-weight: var(--font-weight-medium);
+  font-family: var(--font-secondary);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
   color: var(--color-text);
   display: flex;
   align-items: center;
@@ -51,8 +55,8 @@ output {
   font-weight: var(--font-weight-bold);
   background-color: var(--color-surface);
   padding: var(--space-2xs) var(--spacing-xs);
-  border-radius: var(--radius-sm);
-  border: var(--clr-element-border);
+  border-radius: 0;
+  border: var(--rule);
 }
 
 input:not([type='button']):not([type='submit']):not([type='reset']):not([type='range']):not(
@@ -65,8 +69,8 @@ textarea {
   background-color: var(--color-bg);
   color: var(--color-text);
   min-height: 48px;
-  border: 1px solid var(--clr-line);
-  border-radius: var(--radius-sm);
+  border: var(--rule);
+  border-radius: 0;
   font-family: var(--font-primary);
   font-size: var(--font-size-base);
   transition:
@@ -84,7 +88,7 @@ select {
   cursor: pointer;
 }
 
-/* The border stays one 1px --clr-line in every state; focus adds a ring outside it. */
+/* The border stays one --rule in every state; focus adds a ring outside it. */
 :is(input, select, textarea):focus-visible {
   outline: 2px solid var(--color-focus);
   outline-offset: 2px;
@@ -124,8 +128,8 @@ input[type='radio'] {
   display: inline-grid;
   place-content: center;
   background-color: var(--color-bg);
-  border: 1px solid var(--clr-line);
-  border-radius: var(--radius-sm);
+  border: var(--rule);
+  border-radius: 0;
   cursor: pointer;
   transition:
     transform var(--transition-fast),
@@ -134,20 +138,20 @@ input[type='radio'] {
 }
 
 input[type='radio'] {
-  border-radius: 50%;
+  border-radius: var(--radius-pill);
 }
 
 input[type='checkbox']:checked,
 input[type='radio']:checked {
-  background-color: var(--clr-primary-cta);
-  border-color: var(--clr-primary-cta);
+  background-color: var(--color-primary);
+  border-color: var(--color-text);
 }
 
 input[type='checkbox']:checked::after {
   content: '';
   width: 0.3rem;
   height: 0.6rem;
-  border: solid var(--color-text-inverse);
+  border: solid var(--color-text-on-primary);
   border-width: 0 2px 2px 0;
   transform: rotate(45deg) translate(-1px, -1px);
 }
@@ -156,8 +160,8 @@ input[type='radio']:checked::after {
   content: '';
   width: 0.5rem;
   height: 0.5rem;
-  border-radius: 50%;
-  background-color: var(--color-text-inverse);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-text-on-primary);
 }
 
 input[type='checkbox']:focus-visible,
@@ -206,8 +210,8 @@ input[type='file']::file-selector-button {
   font-family: var(--font-secondary);
   background-color: var(--color-surface);
   color: var(--color-text);
-  border: var(--clr-element-border);
-  border-radius: var(--radius-sm);
+  border: var(--rule);
+  border-radius: 0;
   padding: var(--spacing-xs) var(--spacing-md);
   margin-right: var(--spacing-sm);
   cursor: pointer;
@@ -249,12 +253,14 @@ input[type='color']::-webkit-color-swatch {
 
 button {
   font-family: var(--font-secondary);
-  font-size: var(--font-size-base);
-  font-weight: var(--font-weight-medium);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
   min-height: 48px;
   padding: var(--spacing-xs) var(--spacing-md);
-  border-radius: var(--radius-sm);
-  border: 1px solid transparent;
+  border-radius: 0;
+  border: var(--rule);
   cursor: pointer;
   display: inline-flex;
   align-items: center;
@@ -266,15 +272,24 @@ button {
 }
 
 button[type='submit'] {
-  background-color: var(--clr-primary-cta);
-  border-color: var(--clr-primary-cta);
-  color: var(--color-text-inverse);
+  background-color: var(--color-primary);
+  border-color: transparent;
+  color: var(--color-text-on-primary);
+  box-shadow: var(--shadow-hard);
+  /* Leaves room for the hard shadow inside the stretched column. */
+  margin-inline-end: var(--shadow-offset);
+}
+
+button[type='submit']:active:not(:disabled) {
+  box-shadow: var(--shadow-hard-pressed);
+  transform: translate(2px, 2px);
 }
 
 button[type='submit']:disabled {
   background-color: var(--color-surface);
   border-color: var(--clr-line);
   color: var(--color-text-muted);
+  box-shadow: none;
   cursor: not-allowed;
 }
 
@@ -285,8 +300,8 @@ button:focus-visible {
 
 button[type='reset'] {
   background-color: transparent;
-  color: var(--color-text-muted);
-  border-color: var(--clr-line);
+  color: var(--color-text);
+  border-color: var(--color-text);
 }
 
 /* Hover-only effects are gated behind (hover: hover) so tapping a control
@@ -299,18 +314,15 @@ button[type='reset'] {
   input[type='file']::file-selector-button:hover {
     background-color: var(--color-primary);
     border-color: var(--color-primary);
-    color: var(--color-text-inverse);
+    color: var(--color-text-on-primary);
   }
 
   button[type='submit']:hover:not(:disabled) {
-    background-color: var(--clr-primary-cta-hover);
-    border-color: var(--clr-primary-cta-hover);
+    background-color: var(--color-primary-hover);
   }
 
   button[type='reset']:hover:not(:disabled) {
     background-color: var(--color-surface);
-    color: var(--color-text);
-    border-color: var(--color-text-muted);
   }
 }
 
@@ -340,7 +352,7 @@ button[type='submit'].loading {
 
 #form-status {
   padding: var(--spacing-sm);
-  border-radius: var(--radius-sm);
+  border-radius: 0;
   font-size: var(--font-size-sm);
   text-align: center;
 }
@@ -380,7 +392,14 @@ button[type='submit'].loading {
   }
 
   input[type='checkbox']:active,
-  input[type='radio']:active {
+  input[type='radio']:active,
+  button[type='submit']:active:not(:disabled) {
     transform: none;
+  }
+}
+
+@media (forced-colors: active) {
+  button {
+    border-color: ButtonText;
   }
 }

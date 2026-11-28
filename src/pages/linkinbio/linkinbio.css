@@ -13,3 +13,31 @@
 #hero:has(.logo-wrap) {
   min-height: auto;
 }
+
+/* Link lists: stacked, full-width square cells separated by the thin rule (no gaps, no rounding). */
+#socials-links,
+#contact-links {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+#socials-links > li + li,
+#contact-links > li + li {
+  margin-top: calc(var(--rule-width) * -1);
+}
+
+#socials-links .btn,
+#contact-links .btn {
+  justify-content: flex-start;
+  width: 100%;
+  background-color: var(--color-bg);
+}
+
+/* Restore the tone-shift hover that the rest-state fill above would otherwise outrank. */
+@media (hover: hover) and (pointer: fine) {
+  #socials-links .btn:hover,
+  #contact-links .btn:hover {
+    background-color: var(--clr-surface-hover);
+  }
+}

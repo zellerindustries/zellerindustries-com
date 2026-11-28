@@ -26,7 +26,6 @@
     --clr-success-text: #1b5e20;
 
     /* BORDER */
-    --clr-element-border: 2px solid var(--color-surface);
     --clr-click-border: 2px solid #b0b0b0;
 
     /* Darkened so tier text still passes contrast against the light
@@ -52,7 +51,6 @@
     --color-bg: #000000;
     --color-bg-alt: #000000;
 
-    --clr-element-border: 2px solid var(--clr-line);
     --clr-click-border: 2px solid #3d3d3d;
 
     /* ACCENT più leggibile */
@@ -74,7 +72,6 @@
     --color-bg: #ffffff;
     --color-bg-alt: #f0f0f0;
 
-    --clr-element-border: 2px solid var(--clr-line);
     --clr-click-border: 2px solid #3d3d3d;
 
     /* Primary più deciso */
