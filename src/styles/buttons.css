@@ -59,28 +59,27 @@
 /* ------------------------------
    BASE INTERACTION STATES
 ------------------------------ */
-.btn:not([aria-disabled='true']):active {
+/* Only the shadowed button moves when pressed. */
+.btn.primary:not([aria-disabled='true'], :disabled):active {
   transform: translate(2px, 2px);
+  box-shadow: var(--shadow-hard-pressed);
 }
 
-.btn.primary:not([aria-disabled='true']):active {
-  box-shadow: var(--shadow-hard-pressed);
+/* Unshadowed buttons stay put and fill orange when pressed. */
+.btn:not(.primary, [aria-disabled='true'], :disabled):active {
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+  color: var(--color-text-on-primary);
+}
+
+.btn:not(.primary, [aria-disabled='true'], :disabled):active .icon {
+  color: currentColor;
 }
 
 .btn:focus-visible,
 .link:focus-visible {
   outline: 2px solid var(--color-focus);
   outline-offset: 2px;
-}
-
-/* ------------------------------
-   ARIA DISABLED
-   Stays focusable; the hover and active rules below skip it.
------------------------------- */
-.btn[aria-disabled='true'] {
-  cursor: default;
-  pointer-events: none;
-  opacity: 0.6;
 }
 
 /* ------------------------------
@@ -111,6 +110,26 @@
   background-color: transparent;
   border: var(--rule);
   color: var(--color-text);
+}
+
+/* ------------------------------
+   DISABLED
+   Dashed outline, no fill, muted text; no shadow or movement. Stays focusable
+   when aria-disabled. Declared after the variants so it wins at equal specificity.
+------------------------------ */
+.btn[aria-disabled='true'],
+.btn:disabled {
+  background-color: transparent;
+  border: var(--border-disabled);
+  color: var(--color-text-muted);
+  box-shadow: none;
+  transform: none;
+  cursor: not-allowed;
+}
+
+.btn[aria-disabled='true'] .icon,
+.btn:disabled .icon {
+  color: currentColor;
 }
 
 /* ------------------------------
@@ -168,7 +187,7 @@
     transition-duration: 0.01ms;
   }
 
-  .btn:not([aria-disabled='true']):active {
+  .btn.primary:not([aria-disabled='true'], :disabled):active {
     transform: none;
   }
 }
@@ -180,6 +199,11 @@
   .btn {
     border-color: ButtonText;
   }
+
+  .btn[aria-disabled='true'],
+  .btn:disabled {
+    border-color: GrayText;
+  }
 }
 
 /* ------------------------------
@@ -187,12 +211,34 @@
    leave it visually stuck in its hover state). A tone shift of the same hue.
 ------------------------------ */
 @media (hover: hover) and (pointer: fine) {
-  .btn:not([aria-disabled='true']):hover {
-    background-color: var(--clr-surface-hover);
+  /* Neutral buttons invert: cream fill, page-colour text. Icons follow the text. */
+  .btn:not([aria-disabled='true'], :disabled):hover {
+    background-color: var(--color-text);
+    color: var(--color-bg);
   }
 
-  .btn.primary:not([aria-disabled='true']):hover {
+  .btn:not([aria-disabled='true'], :disabled):hover .icon {
+    color: currentColor;
+  }
+
+  /* Orange buttons darken instead and keep their dark text. */
+  .btn.primary:not([aria-disabled='true'], :disabled):hover {
     background-color: var(--color-primary-hover);
+    color: var(--color-text-on-primary);
+  }
+
+  .btn.primary:not([aria-disabled='true'], :disabled):hover .icon {
+    color: var(--color-text-on-primary);
+  }
+
+  /* Pressed beats hover while the mouse is held: these twins outrank the inverting hover rule. */
+  .btn:not(.primary, [aria-disabled='true'], :disabled):hover:active {
+    background-color: var(--color-primary);
+    color: var(--color-text-on-primary);
+  }
+
+  .btn:not(.primary, [aria-disabled='true'], :disabled):hover:active .icon {
+    color: currentColor;
   }
 
   .link:hover {

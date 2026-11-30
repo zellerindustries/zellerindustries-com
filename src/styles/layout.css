@@ -154,9 +154,36 @@ main > section:last-of-type > .section-closing .btn.primary:focus-visible {
   width: 100%;
 }
 
-/* Keep the inverted closing button on the page background when hovered. */
+/* The rest-state shadow above outranks .btn.primary:active, so pressed is restated here. */
+main
+  > section:last-of-type
+  > .section-closing
+  .btn.primary:not([aria-disabled='true'], :disabled):active {
+  box-shadow: var(--shadow-hard-pressed);
+}
+
+/* Hover inverts to cream like every neutral control. */
 @media (hover: hover) and (pointer: fine) {
-  main > section:last-of-type > .section-closing .btn.primary:not([aria-disabled='true']):hover {
-    background-color: var(--color-bg-alt);
+  main
+    > section:last-of-type
+    > .section-closing
+    .btn.primary:not([aria-disabled='true'], :disabled):hover {
+    background-color: var(--color-text);
+    color: var(--color-bg);
+  }
+
+  main
+    > section:last-of-type
+    > .section-closing
+    .btn.primary:not([aria-disabled='true'], :disabled):hover
+    .icon {
+    color: currentColor;
+  }
+
+  main
+    > section:last-of-type
+    > .section-closing
+    .btn.primary:not([aria-disabled='true'], :disabled):hover:focus-visible {
+    outline-color: var(--color-text-on-primary);
   }
 }

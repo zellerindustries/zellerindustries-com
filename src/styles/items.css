@@ -59,10 +59,6 @@
   text-underline-offset: 4px;
 }
 
-.item :is(h2, h3) a:focus-visible {
-  outline-color: var(--color-focus);
-}
-
 /* Fixed proportions come from the width/height attributes, so nothing shifts while loading. */
 .item img {
   width: 100%;
@@ -78,11 +74,11 @@
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .item:hover {
+  .item:has(a):hover {
     border-top-color: var(--color-primary);
   }
 
-  .item:has(img):hover {
+  .item:has(a):has(img):hover {
     border-color: var(--color-primary);
   }
 

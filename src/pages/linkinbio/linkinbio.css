@@ -34,10 +34,25 @@
   background-color: var(--color-bg);
 }
 
-/* Restore the tone-shift hover that the rest-state fill above would otherwise outrank. */
+/* Hover inverts to cream; restated because the rest-state fill above outranks the shared .btn rules. */
 @media (hover: hover) and (pointer: fine) {
-  #socials-links .btn:hover,
-  #contact-links .btn:hover {
-    background-color: var(--clr-surface-hover);
+  #socials-links .btn:not([aria-disabled='true'], :disabled):hover,
+  #contact-links .btn:not([aria-disabled='true'], :disabled):hover {
+    background-color: var(--color-text);
+    color: var(--color-bg);
   }
+}
+
+/* Unshadowed cells: pressing fills them orange and does not move them. Declared after the
+   hover block so it wins while the mouse is down. */
+#socials-links .btn:not([aria-disabled='true'], :disabled):active,
+#contact-links .btn:not([aria-disabled='true'], :disabled):active {
+  background-color: var(--color-primary);
+  color: var(--color-text-on-primary);
+  transform: none;
+}
+
+#socials-links .btn:not([aria-disabled='true'], :disabled):active .icon,
+#contact-links .btn:not([aria-disabled='true'], :disabled):active .icon {
+  color: currentColor;
 }

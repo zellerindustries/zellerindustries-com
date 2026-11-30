@@ -49,6 +49,7 @@ npx minimaz validate --path=<file>   # minimaz's own validator for one file
 - **Wrap `auto-fit`/`auto-fill` track minimums in `min(Npx, 100%)`**, as `.grid` in `root.css` does, to avoid horizontal overflow on narrow viewports.
 - **Icon badges are square bordered cells** (`.tile`: padding + `--rule` border, no radius). A `clip-path` hexagon was tried and rejected; ask the maintainers before reintroducing hexagon motifs.
 - **Deliberate brutalist exception.** This site departs from `ui-colour-surfaces`, `ui-spacing-layout` and the heading-case advice in `ui-typography` (2px cream rules, hard offset shadows, uppercase display headings, an orange closing slab); buttons, contrast, focus and target rules still apply.
+- **One state language.** Neutral controls invert on hover (`--color-text` fill, `--color-bg` text) and orange ones darken to `--color-primary-hover`. Focus rings are `--color-focus`, flipping to `--color-bg` only for inset rings on cream (nav and bar cells, burger) and to `--color-text-on-primary` on orange cells or the orange band. Pressed shadowed buttons shift 2px with `--shadow-hard-pressed`, all other controls fill orange. Disabled uses the dashed `--border-disabled`, and invalid gets a red border with a thicker start edge.
 - **Brand changes need sign-off.** Brand colors, the hexagon mark or the dark palette are design decisions to confirm with the maintainers. Small component tweaks are not.
 
 ## Skills

@@ -59,9 +59,12 @@ output {
   border: var(--rule);
 }
 
-input:not([type='button']):not([type='submit']):not([type='reset']):not([type='range']):not(
-    [type='checkbox']
-  ):not([type='radio']):not([type='color']),
+/* The :not chain sits in :where() so state rules (invalid, disabled) override it. */
+input:where(
+  :not([type='button']):not([type='submit']):not([type='reset']):not([type='range']):not(
+      [type='checkbox']
+    ):not([type='radio']):not([type='color'])
+),
 select,
 textarea {
   width: 100%;
@@ -109,13 +112,6 @@ textarea:-webkit-autofill:focus {
   color: var(--color-text-muted);
   opacity: 0.5;
   font-style: italic;
-}
-
-:is(input, select, textarea):disabled,
-:is(input, select, textarea)[readonly] {
-  opacity: 0.6;
-  cursor: not-allowed;
-  background-color: transparent;
 }
 
 input[type='checkbox'],
@@ -173,6 +169,39 @@ input[type='radio']:focus-visible {
 input[type='checkbox']:active,
 input[type='radio']:active {
   transform: scale(0.9);
+}
+
+/* Invalid: error colour plus a thicker start edge, so colour is not the only cue.
+   The focus ring is unchanged. */
+:is(input, select, textarea)[aria-invalid='true'] {
+  border-color: var(--clr-error-text);
+  border-inline-start-width: calc(var(--rule-width) * 3);
+}
+
+/* Disabled fields use the shared dashed border; readonly keeps its solid one. */
+:is(input, select, textarea):disabled {
+  background-color: transparent;
+  border: var(--border-disabled);
+  color: var(--color-text-muted);
+  cursor: not-allowed;
+}
+
+:is(input, select, textarea)[readonly] {
+  background-color: transparent;
+  cursor: default;
+}
+
+input[type='checkbox']:checked:disabled,
+input[type='radio']:checked:disabled {
+  background-color: transparent;
+}
+
+input[type='checkbox']:checked:disabled::after {
+  border-color: var(--color-text-muted);
+}
+
+input[type='radio']:checked:disabled::after {
+  background-color: var(--color-text-muted);
 }
 
 .checkbox-row {
@@ -286,16 +315,22 @@ button[type='submit']:active:not(:disabled) {
 }
 
 button[type='submit']:disabled {
-  background-color: var(--color-surface);
-  border-color: var(--clr-line);
+  background-color: transparent;
+  border: var(--border-disabled);
   color: var(--color-text-muted);
   box-shadow: none;
+  transform: none;
   cursor: not-allowed;
 }
 
 button:focus-visible {
   outline: 2px solid var(--color-focus);
   outline-offset: 2px;
+}
+
+/* The ring clears the hard shadow. */
+button[type='submit']:focus-visible {
+  outline-offset: calc(var(--shadow-offset) + 2px);
 }
 
 button[type='reset'] {
@@ -311,18 +346,14 @@ button[type='reset'] {
     background-color: color-mix(in srgb, var(--color-bg) 85%, var(--color-text));
   }
 
-  input[type='file']::file-selector-button:hover {
-    background-color: var(--color-primary);
-    border-color: var(--color-primary);
-    color: var(--color-text-on-primary);
+  /* Checked boxes keep the orange fill; this outranks the generic tint above. */
+  input[type='checkbox']:checked:hover:not(:disabled),
+  input[type='radio']:checked:hover:not(:disabled) {
+    background-color: var(--color-primary-hover);
   }
 
   button[type='submit']:hover:not(:disabled) {
     background-color: var(--color-primary-hover);
-  }
-
-  button[type='reset']:hover:not(:disabled) {
-    background-color: var(--color-surface);
   }
 }
 
@@ -345,7 +376,14 @@ button[type='reset'] {
   color: var(--clr-error-text);
 }
 
+/* Submitting also disables the button; keep the orange, shadowed look so it reads as
+   busy rather than unavailable, and ring-fence it from the dashed disabled style. */
 button[type='submit'].loading {
+  background-color: var(--color-primary);
+  border: var(--rule);
+  border-color: transparent;
+  color: var(--color-text-on-primary);
+  box-shadow: var(--shadow-hard);
   opacity: 0.7;
   cursor: wait;
 }
@@ -401,5 +439,10 @@ button[type='submit'].loading {
 @media (forced-colors: active) {
   button {
     border-color: ButtonText;
+  }
+
+  :is(input, select, textarea):disabled,
+  button[type='submit']:disabled {
+    border-color: GrayText;
   }
 }
