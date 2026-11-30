@@ -25,7 +25,7 @@ npx minimaz validate --path=<file>   # validates a single HTML/CSS/JS/TS/JSON fi
 src/
 ├── pages/            # one HTML file/folder per route
 │   ├── index.html          → /
-│   ├── contact.html        → /contact
+│   ├── contact/             → /contact
 │   ├── services/            → /services, /services/<service>
 │   ├── work/                → /work
 │   ├── about/               → /about
