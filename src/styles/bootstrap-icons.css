@@ -176,7 +176,3 @@
 .icon.window-stack::before {
   content: '\F6D2';
 }
-
-.icon.boxes::before {
-  content: '\F685';
-}

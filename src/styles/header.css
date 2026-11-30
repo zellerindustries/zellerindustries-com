@@ -89,6 +89,11 @@
   outline-color: var(--color-text-on-primary);
 }
 
+/* Current Contatti stays orange, so it carries an inset bar instead of an inverted fill. */
+#main-nav a.btn.secondary[aria-current='page'] {
+  box-shadow: inset 0 calc(-1 * var(--shadow-offset)) 0 var(--color-text-on-primary);
+}
+
 /* ------------------------------
    BRAND LOGO
 ------------------------------ */
@@ -126,7 +131,9 @@
   border-inline-start: var(--rule);
   color: var(--color-text);
   font-size: 2rem;
-  transition: color var(--transition-fast);
+  transition:
+    color var(--transition-fast),
+    background-color var(--transition-fast);
 }
 
 #icon-close {
@@ -153,6 +160,22 @@
   #nav-toggle:focus-visible ~ #nav-toggle-label {
     outline: 2px solid var(--color-focus);
     outline-offset: -4px;
+  }
+
+  /* Open menu: the burger shows as an inverted cell, so open is visible without the icon swap.
+     Its ring is inset on cream, so it flips to the page background. */
+  #nav-toggle:checked ~ #nav-toggle-label {
+    background-color: var(--color-text);
+    color: var(--color-bg);
+  }
+
+  #nav-toggle:focus-visible:checked ~ #nav-toggle-label {
+    outline-color: var(--color-bg);
+  }
+
+  /* The orange icon would vanish on a filled cell, so it follows the cell's text colour. */
+  #nav-toggle:checked ~ #nav-toggle-label .icon {
+    color: currentColor;
   }
 
   #main-nav {
@@ -185,6 +208,60 @@
   }
 
   #nav-toggle-label:hover {
-    color: var(--clr-primary-text);
+    background-color: var(--color-text);
+    color: var(--color-bg);
+  }
+
+  #nav-toggle:focus-visible ~ #nav-toggle-label:hover {
+    outline-color: var(--color-bg);
+  }
+
+  #nav-toggle-label:hover .icon {
+    color: currentColor;
+  }
+}
+
+/* ------------------------------
+   PRESSED (ungated, so touch users see it; no movement)
+   The :hover:active twins exist because the hover rule (1,3,1) outranks plain :active (1,2,1).
+------------------------------ */
+#main-nav a:not(.btn):active,
+#main-nav a:not(.btn):hover:active {
+  background-color: var(--color-primary);
+  color: var(--color-text-on-primary);
+}
+
+#main-nav a:not(.btn):active:focus-visible,
+#main-nav a:not(.btn):hover:active:focus-visible {
+  outline-color: var(--color-text-on-primary);
+}
+
+#main-nav a.btn.secondary:active {
+  background: var(--color-primary-hover);
+}
+
+/* The #nav-toggle ~ prefix only matches the specificity of #nav-toggle:checked ~ #nav-toggle-label,
+   so these rules win by source order. */
+#nav-toggle ~ #nav-toggle-label:active {
+  background-color: var(--color-primary);
+  color: var(--color-text-on-primary);
+}
+
+#nav-toggle ~ #nav-toggle-label:active .icon {
+  color: currentColor;
+}
+
+#nav-toggle:focus-visible ~ #nav-toggle-label:active {
+  outline-color: var(--color-text-on-primary);
+}
+
+/* ------------------------------
+   FORCED COLOURS
+   Fills and shadows are removed, so the current page is marked with an underline.
+------------------------------ */
+@media (forced-colors: active) {
+  #main-nav a[aria-current='page'] {
+    text-decoration: underline;
+    text-decoration-thickness: 3px;
   }
 }

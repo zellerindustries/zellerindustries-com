@@ -117,6 +117,12 @@ body {
   transform: translate(2px, 2px);
 }
 
+/* Same ring as .btn.primary: focus colour, clear of the hard shadow. */
+.button:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: calc(var(--shadow-offset) + 2px);
+}
+
 /* Forced-colors mode drops fills and shadows; keep an edge that can show. */
 @media (forced-colors: active) {
   .button {
@@ -127,7 +133,7 @@ body {
 /* Focus Indicator for Keyboard Navigation */
 a:focus-visible,
 #main:focus-visible {
-  outline: 2px solid var(--color-primary);
+  outline: 2px solid var(--color-focus);
   outline-offset: 4px;
 }
 

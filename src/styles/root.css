@@ -68,6 +68,7 @@
   --rule-width: 2px;
   --rule: var(--rule-width) solid var(--color-text);
   --rule-thin: 1px solid var(--clr-line);
+  --border-disabled: var(--rule-width) dashed var(--clr-line);
   --shadow-hard: 6px 6px 0 var(--color-text);
   --shadow-hard-pressed: 4px 4px 0 var(--color-text);
   --shadow-accent: 8px 8px 0 var(--color-primary);
