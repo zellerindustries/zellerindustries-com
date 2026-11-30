@@ -82,7 +82,6 @@ Partiamo da software già costruito e lo adattiamo al caso del cliente. Quando s
 
 * Minimaz: generatore di siti statici, base dei siti web di Zeller Industries, incluso questo
 * Menu digitale: il menu online realizzato per Yamas Taverna Greca, pensato per essere riusato da altri ristoranti
-* Eve: base in TypeScript per servizi come autenticazione, pagamenti e biglietteria, da adattare a ogni progetto
 
 ## Competenze
 
