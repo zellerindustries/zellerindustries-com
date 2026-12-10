@@ -1,0 +1,126 @@
+/* ==========================================================================
+   LINK LIST
+   Ruled block of link rows (icon, label, direction arrow), shared by the
+   link-in-bio page and the contact socials.
+   ========================================================================== */
+
+/* The list is one ruled block with the hard shadow; rows are split by the same rule. */
+.link-list {
+  width: 100%;
+  max-width: 30rem;
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+  border: var(--rule);
+  box-shadow: var(--shadow-hard);
+}
+
+/* A centring flex parent (.section-closing) would shrink-wrap the wrapper to the list's
+   widest label; stretch it so the list fills up to its cap and still fits at 320px. */
+:has(> .link-list) {
+  align-self: stretch;
+}
+
+.link-list > li + li {
+  border-top: var(--rule);
+}
+
+/* --- Link row: icon, label, direction arrow --- */
+.link-row {
+  display: grid;
+  text-align: start;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--spacing-sm);
+  min-height: 3.5rem;
+  padding: var(--spacing-xs) var(--spacing-sm);
+  font-family: var(--font-secondary);
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: 0.06em;
+  line-height: 1.2;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--color-text);
+  background-color: var(--color-bg);
+  transition:
+    background-color var(--transition-fast),
+    color var(--transition-fast);
+}
+
+.link-row .icon {
+  font-size: 1.25em;
+  line-height: 1;
+  color: var(--clr-primary-text);
+  transition: color var(--transition-fast);
+}
+
+.link-row .link-arrow {
+  font-size: 1em;
+  color: var(--color-text-muted);
+}
+
+/* The contact form is the page's one primary action: the only orange fill. */
+.link-row.primary,
+.link-row.primary .icon {
+  color: var(--color-text-on-primary);
+}
+
+.link-row.primary {
+  background-color: var(--color-primary);
+}
+
+/* Rows sit flush against each other, so the ring is drawn inside the row. */
+.link-row:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: -6px;
+}
+
+.link-row.primary:focus-visible {
+  outline-color: var(--color-text-on-primary);
+}
+
+/* ------------------------------
+   HOVER (mouse only): neutral rows invert, the orange row darkens.
+------------------------------ */
+@media (hover: hover) and (pointer: fine) {
+  .link-row:hover,
+  .link-row:hover .icon {
+    color: var(--color-bg);
+  }
+
+  .link-row:hover {
+    background-color: var(--color-text);
+  }
+
+  .link-row:hover:focus-visible {
+    outline-color: var(--color-bg);
+  }
+
+  .link-row.primary:hover,
+  .link-row.primary:hover .icon {
+    color: var(--color-text-on-primary);
+  }
+
+  .link-row.primary:hover {
+    background-color: var(--color-primary-hover);
+  }
+
+  .link-row.primary:hover:focus-visible {
+    outline-color: var(--color-text-on-primary);
+  }
+}
+
+/* Pressed: neutral rows fill orange, the orange row darkens. After the hover block so it wins. */
+.link-row:active,
+.link-row:active .icon {
+  color: var(--color-text-on-primary);
+}
+
+.link-row:active {
+  background-color: var(--color-primary);
+}
+
+.link-row.primary:active {
+  background-color: var(--color-primary-hover);
+}

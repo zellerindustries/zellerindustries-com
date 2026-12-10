@@ -20,7 +20,7 @@
 
 /* Recent work: the screenshot makes the item a framed card with the accent shadow. */
 .item:has(img) {
-  border: var(--rule);
+  border: var(--rule-thin);
   box-shadow: var(--shadow-accent);
 }
 
@@ -63,6 +63,10 @@
 .item img {
   width: 100%;
   height: auto;
+  aspect-ratio: 1201 / 629;
+  object-fit: cover;
+  /* Lazy images paint late: the ground-tone surface keeps the slot calm until they arrive. */
+  background: var(--color-surface);
   display: block;
   margin-bottom: var(--spacing-xs);
 }

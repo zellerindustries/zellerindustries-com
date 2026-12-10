@@ -39,6 +39,7 @@
 @media (prefers-color-scheme: dark) and (prefers-contrast: more) {
   :root {
     --color-text: #ffffff;
+    --color-rule: var(--color-text);
     --color-text-muted: #e7e7e7;
     --clr-link: #ffffff;
     --clr-primary-text: #ffffff;
@@ -62,6 +63,7 @@
 @media (prefers-color-scheme: light) and (prefers-contrast: more) {
   :root {
     --color-text: #000000;
+    --color-rule: var(--color-text);
     --color-text-muted: #262626;
     --clr-link: #000000;
     --clr-primary-text: #000000;

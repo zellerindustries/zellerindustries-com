@@ -51,6 +51,7 @@ footer > * {
 .footer-brand .footer-logo {
   display: inline-block;
   margin-bottom: var(--spacing-sm);
+  font-family: var(--font-logo);
   font-size: var(--font-size-lg);
   font-weight: var(--font-weight-bold);
   letter-spacing: -0.02em;

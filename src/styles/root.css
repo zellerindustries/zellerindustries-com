@@ -13,8 +13,9 @@
   --color-bg: #0b0b0c;
   --color-bg-alt: #111113;
   --color-surface: #171719;
-  --color-text: #efece7;
-  --color-text-muted: #b0aca6;
+  /* Off-white at about 14:1 on the ground: pure cream glared. */
+  --color-text: #e0dcd6;
+  --color-text-muted: #aaa69f;
   --color-primary: #cc6600;
   /* Text on orange fills, every mode. */
   --color-text-on-primary: #0b0b0c;
@@ -66,12 +67,14 @@
   --shadow-lg: 0 12px 24px rgba(0, 0, 0, 0.35);
   /* Brutalist rules and hard offset shadows; --shadow-offset is the space to reserve beside a shadowed element. */
   --rule-width: 2px;
-  --rule: var(--rule-width) solid var(--color-text);
+  /* Rules and hard shadows sit between text and ground, so large strokes stay calm. The contrast-more blocks in prefers.css reset it to full text colour. */
+  --color-rule: color-mix(in srgb, var(--color-text) 68%, var(--color-bg));
+  --rule: var(--rule-width) solid var(--color-rule);
   --rule-thin: 1px solid var(--clr-line);
   --border-disabled: var(--rule-width) dashed var(--clr-line);
-  --shadow-hard: 6px 6px 0 var(--color-text);
-  --shadow-hard-pressed: 4px 4px 0 var(--color-text);
-  --shadow-accent: 8px 8px 0 var(--color-primary);
+  --shadow-hard: 6px 6px 0 var(--color-rule);
+  --shadow-hard-pressed: 4px 4px 0 var(--color-rule);
+  --shadow-accent: 6px 6px 0 var(--color-primary);
   --shadow-offset: 6px;
   --transition-fast: 0.2s var(--ease);
   --transition-base: 0.3s var(--ease);

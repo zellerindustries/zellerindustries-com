@@ -42,10 +42,8 @@ const DEFAULT_CODE = '404';
 (() => {
   'use strict';
 
-  // O(1) parsing veloce del parametro "code" dal query string senza instanziare URL intero
-  const search = window.location.search;
-  const match = search.match(/[?&]code=([^&]*)/);
-  const rawCode = match ? match[1] : null;
+  // Read the "code" query parameter
+  const rawCode = new URLSearchParams(window.location.search).get('code');
 
   // Risoluzione rapida del codice
   let activeCode = DEFAULT_CODE;

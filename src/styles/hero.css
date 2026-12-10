@@ -31,14 +31,6 @@
   margin-bottom: 1.25rem;
 }
 
-/* Only /linkinbio uses these two title spans; they stay plain text. */
-#title-zeller,
-#title-industries {
-  display: block;
-  font-family: var(--font-logo);
-  color: var(--color-text);
-}
-
 /* Buttons */
 .hero-content .btn-container {
   display: flex;

@@ -1,58 +1,78 @@
-/* --- Logo Wrap (linkinbio hero) --- */
-.logo-wrap {
+/* ==========================================================================
+   LINK IN BIO
+   One narrow column (brand, link groups, footer), centred on wide screens.
+   ========================================================================== */
+
+/* Every top-level block shares the column width, with the 16px phone gutter. */
+.bio > * {
+  width: min(100% - 2 * var(--spacing-sm), 30rem);
+  margin-inline: auto;
+}
+
+/* --- Brand --- */
+.bio-brand {
   display: flex;
-  flex-direction: column;
   align-items: center;
   gap: var(--spacing-sm);
-  text-align: center;
+  padding-block: var(--spacing-xl) var(--spacing-lg);
+  border-bottom: var(--rule);
 }
 
-/* linkinbio's hero only holds the logo/title, not the full marketing hero
-   content — sizing it to 80vh like the index.html hero leaves a huge empty
-   gap before the link list. */
-#hero:has(.logo-wrap) {
-  min-height: auto;
+.bio-logo {
+  flex: none;
+  width: 4.5rem;
+  height: auto;
+  aspect-ratio: 1;
 }
 
-/* Link lists: stacked, full-width square cells separated by the thin rule (no gaps, no rounding). */
-#socials-links,
-#contact-links {
+.bio-title {
+  margin: 0;
+  font-family: var(--font-logo);
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-medium);
+  line-height: 1.1;
+  letter-spacing: 0.04em;
+  text-align: start;
+  text-transform: uppercase;
+}
+
+.bio-title-line {
+  display: block;
+  color: var(--color-text);
+}
+
+.bio-title-line.accent {
+  color: var(--clr-primary-text);
+}
+
+/* --- Groups ---
+   The shared layout gives main section padding and alternate bands; this page is
+   one short column, so both are reset here. */
+.bio-main {
   display: flex;
   flex-direction: column;
-  gap: 0;
+  gap: var(--spacing-lg);
+  padding-block: var(--spacing-lg) var(--spacing-xl);
 }
 
-#socials-links > li + li,
-#contact-links > li + li {
-  margin-top: calc(var(--rule-width) * -1);
+.bio-main > .bio-group {
+  padding: 0;
+  background: none;
+  border: 0;
 }
 
-#socials-links .btn,
-#contact-links .btn {
-  justify-content: flex-start;
-  width: 100%;
-  background-color: var(--color-bg);
+.bio-label {
+  margin: 0 0 var(--spacing-xs);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: 0.14em;
+  text-align: start;
+  color: var(--color-text-muted);
 }
 
-/* Hover inverts to cream; restated because the rest-state fill above outranks the shared .btn rules. */
-@media (hover: hover) and (pointer: fine) {
-  #socials-links .btn:not([aria-disabled='true'], :disabled):hover,
-  #contact-links .btn:not([aria-disabled='true'], :disabled):hover {
-    background-color: var(--color-text);
-    color: var(--color-bg);
-  }
-}
-
-/* Unshadowed cells: pressing fills them orange and does not move them. Declared after the
-   hover block so it wins while the mouse is down. */
-#socials-links .btn:not([aria-disabled='true'], :disabled):active,
-#contact-links .btn:not([aria-disabled='true'], :disabled):active {
-  background-color: var(--color-primary);
-  color: var(--color-text-on-primary);
-  transform: none;
-}
-
-#socials-links .btn:not([aria-disabled='true'], :disabled):active .icon,
-#contact-links .btn:not([aria-disabled='true'], :disabled):active .icon {
-  color: currentColor;
+/* --- Footer: plain line under the column, no full-width band --- */
+.bio #site-footer {
+  padding-block: var(--spacing-md);
+  border-top: var(--rule-thin);
+  background: none;
 }

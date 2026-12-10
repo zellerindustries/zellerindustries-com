@@ -27,8 +27,14 @@ ol.item-grid {
   margin: 0;
 }
 
+/* The detail link closes the text column, with a decorative arrow like the link rows. */
 .service-row .link {
   align-self: flex-start;
+  margin-top: var(--spacing-xs);
+}
+
+.service-row .link::after {
+  content: '\2192' / '';
 }
 
 .service-include .eyebrow {

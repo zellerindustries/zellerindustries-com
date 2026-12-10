@@ -75,6 +75,24 @@
     max-height: 400px;
   }
 
+  /* Animate to the natural height where supported; the max-height rules
+     above stay as the fallback for Firefox and Safari. */
+  @supports (interpolate-size: allow-keywords) {
+    :root {
+      interpolate-size: allow-keywords;
+    }
+
+    #main-nav {
+      max-height: none;
+      block-size: 0;
+      transition: block-size var(--transition-fast);
+    }
+
+    #nav-toggle:checked ~ #main-nav {
+      block-size: auto;
+    }
+  }
+
   /* Swap Bootstrap Icons on Check */
   #nav-toggle:checked ~ #nav-toggle-label #icon-open {
     display: none;

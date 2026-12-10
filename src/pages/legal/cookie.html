@@ -15,7 +15,7 @@
     <meta property="og:title" content="Informativa sui Cookie (Cookie Policy)" />
     <meta
       property="og:description"
-      content="Consultazione delle note legali riguardanti l'assenza di cookie e tracciamenti sul sito."
+      content="Consultazione delle note legali riguardanti l'assenza di cookie di tracciamento e la memorizzazione tecnica locale sul sito."
     />
     <meta property="og:type" content="website" />
 
@@ -28,6 +28,11 @@
     <!-- Document Layout Stylesheets -->
     <link rel="stylesheet" href="/style.css" />
     <link rel="stylesheet" href="legal.css" />
+    <script type="speculationrules">
+      {
+        "prefetch": [{ "where": { "href_matches": "/*" }, "eagerness": "moderate" }]
+      }
+    </script>
   </head>
   <body>
     <header id="site-header">
@@ -61,7 +66,7 @@
           <h1 id="policy-title">Informativa sui Cookie (Cookie Policy)</h1>
           <p>
             Ultimo aggiornamento:
-            <time datetime="2026-07-10">10 Luglio 2026</time>
+            <time datetime="2026-12-09">9 Dicembre 2026</time>
           </p>
         </header>
 
@@ -72,8 +77,9 @@
             <p>
               Questo sito web è progettato nel pieno rispetto della privacy dei suoi utenti. Si
               informa che
-              <mark data-legal-term>il Sito non utilizza in alcun modo cookie</mark>
-              o tecnologie di tracciamento similari.
+              <mark data-legal-term
+                >il Sito non utilizza cookie di profilazione né tecnologie di tracciamento</mark
+              >. Utilizza soltanto una memorizzazione tecnica locale, descritta qui sotto.
             </p>
           </section>
 
@@ -86,15 +92,17 @@
                 di marketing o di terze parti per tracciare le tue abitudini di navigazione.
               </li>
               <li>
-                <strong>Nessun salvataggio di dati:</strong> Non vengono utilizzati cookie tecnici o
-                di sessione per memorizzare informazioni sul tuo dispositivo. Le funzionalità del
-                sito sono attive nativamente senza necessità di archiviazione locale.
+                <strong>Un solo dato tecnico:</strong> Il modulo di contatto salva nel browser
+                (<code>localStorage</code>), come un cookie tecnico, un blocco di 24 ore che
+                impedisce invii ripetuti. Contiene soltanto la data e l'ora dell'ultimo invio, non
+                contiene dati personali, non serve a tracciarti e non viene inviato a terzi. Non
+                vengono utilizzati altri cookie tecnici o di sessione.
               </li>
               <li>
-                <strong>Nessun banner necessario:</strong> Poiché non viene installato alcun cookie
-                che richieda il consenso preventivo dell'utente (in conformità alle Linee Guida del
-                Garante Privacy), su questo sito non è presente né necessario il classico banner dei
-                cookie per l'accettazione.
+                <strong>Nessun banner necessario:</strong> Poiché non viene utilizzato alcun cookie
+                o strumento che richieda il consenso preventivo dell'utente (la memorizzazione
+                tecnica descritta sopra serve solo al funzionamento del modulo), su questo sito non
+                è presente né necessario il classico banner dei cookie per l'accettazione.
               </li>
             </ul>
           </section>
@@ -114,9 +122,9 @@
           <section aria-labelledby="sec-controllo">
             <h2 id="sec-controllo">Come controllare i cookie tramite il browser</h2>
             <p>
-              Anche se questo sito non installa cookie, l'utente può verificare, bloccare o
-              cancellare i cookie già presenti sul proprio dispositivo agendo direttamente sulle
-              impostazioni del browser utilizzato:
+              Anche se questo sito non installa cookie di tracciamento, l'utente può verificare,
+              bloccare o cancellare i cookie già presenti sul proprio dispositivo agendo
+              direttamente sulle impostazioni del browser utilizzato:
             </p>
             <ul>
               <li>

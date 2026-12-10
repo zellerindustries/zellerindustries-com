@@ -169,6 +169,10 @@
   content: '\F138';
 }
 
+.icon.arrow-up-right::before {
+  content: '\F144';
+}
+
 .icon.list-check::before {
   content: '\F473';
 }

@@ -37,6 +37,11 @@
     <!-- CSS generale del sito + CSS specifico per il referral -->
     <link rel="stylesheet" href="/style.css" />
     <link rel="stylesheet" href="/referral/referral.css" />
+    <script type="speculationrules">
+      {
+        "prefetch": [{ "where": { "href_matches": "/*" }, "eagerness": "moderate" }]
+      }
+    </script>
   </head>
   <body>
     <!-- Header / Navbar principale -->
