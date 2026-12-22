@@ -61,7 +61,7 @@ npx minimaz validate --path=<file>   # minimaz's own validator for one file
 
 ## Deployment
 
-`.github/workflows/deploy.yml` also runs on `workflow_dispatch`: **build** (`npm ci --omit=dev` → `npm run build` → checks `dist/index.html` → uploads `dist/`) then **deploy** (rsync of that artifact over SSH to the production server). Self-hosted, not GitHub Pages. Secrets: `SSH_PRIVATE_KEY`, `SSH_KNOWN_HOSTS`, `SERVER_USER`, `SERVER_IP`, `SERVER_PATH`. The build runs with `--omit=dev`, so anything the build needs belongs in `dependencies`.
+`.github/workflows/deploy.yml` also runs on `workflow_dispatch`: **build** (`pnpm install --frozen-lockfile --prod` → `pnpm run build` → checks `dist/index.html` → uploads `dist/`) then **deploy** (rsync of that artifact over SSH to the production server). Self-hosted, not GitHub Pages. Secrets: `SSH_PRIVATE_KEY`, `SSH_KNOWN_HOSTS`, `SERVER_USER`, `SERVER_IP`, `SERVER_PATH`. The build runs with `--prod`, so anything the build needs belongs in `dependencies`.
 
 ## Scope
 
