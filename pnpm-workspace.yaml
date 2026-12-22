@@ -1,0 +1,3 @@
+allowBuilds:
+  '@minimaz/sitekit': false
+  chromedriver: false

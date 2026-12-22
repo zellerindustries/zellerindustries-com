@@ -13,7 +13,8 @@
   },
   "homepage": "https://github.com/zeller-dev/zeller-industries-githubpages-landing#readme",
   "engines": {
-    "node": ">=26"
+    "node": ">=26",
+    "pnpm": ">=12"
   },
   "scripts": {
     "prepare": "husky",
@@ -29,22 +30,21 @@
     "lint": "npm run lint:html && npm run lint:css && npm run lint:spelling"
   },
   "dependencies": {
-    "@fontsource-variable/oxanium": "^5.3.0",
-    "@fontsource-variable/roboto": "^5.3.0",
-    "@minimaz/sitekit": "^0.2.0",
-    "bootstrap-icons": "^1.13.1",
+    "@fontsource-variable/oxanium": "^5.3.1",
+    "@fontsource-variable/roboto": "^5.3.1",
+    "@minimaz/sitekit": "^0.2.1",
+    "bootstrap-icons": "^1.13.2",
     "husky": "^9.1.7"
   },
   "devDependencies": {
-    "@axe-core/cli": "^4.13.0",
-    "@cspell/dict-it-it": "^3.1.6",
-    "@sveltia/cms": "^0.273.1",
-    "cspell": "^10.3.4",
+    "@axe-core/cli": "^4.14.1",
+    "@cspell/dict-it-it": "^3.1.8",
+    "cspell": "^10.7.0",
     "htmlhint": "^1.9.2",
     "linkinator": "^8.1.0",
-    "prettier": "^3.9.6",
-    "serve": "^14.2.7",
-    "stylelint": "^17.15.0",
+    "prettier": "^3.10.3",
+    "serve": "^14.2.8",
+    "stylelint": "^17.16.0",
     "stylelint-config-standard": "^40.0.0"
   },
   "allowScripts": {
