@@ -73,11 +73,20 @@
   --rule-thin: 1px solid var(--clr-line);
   --border-disabled: var(--rule-width) dashed var(--clr-line);
   --shadow-hard: 6px 6px 0 var(--color-rule);
-  --shadow-hard-pressed: 4px 4px 0 var(--color-rule);
   --shadow-accent: 6px 6px 0 var(--color-primary);
+  /* Buttons cast a hard diagonal shadow in a darker shade of their fill. Hover raises
+     them, press pushes them into it; travel and depth move together. */
+  --color-btn-edge: color-mix(in srgb, var(--color-text) 40%, var(--color-bg));
+  --color-btn-edge-primary: color-mix(in srgb, var(--color-primary) 60%, #000);
+  --btn-depth-rest: 6px;
+  --btn-depth-raised: 8px;
+  --btn-depth-down: 2px;
+  --btn-lift: -2px;
+  --btn-press: 4px;
   --shadow-offset: 6px;
   --transition-fast: 0.2s var(--ease);
   --transition-base: 0.3s var(--ease);
+  --transition-press: 0.08s var(--ease);
 
   /* Layout */
   --max-width: 1200px;

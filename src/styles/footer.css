@@ -49,6 +49,7 @@ footer > * {
    -------------------------------------------------------------------------- */
 
 .footer-brand .footer-logo {
+  line-height: 1;
   display: inline-block;
   margin-bottom: var(--spacing-sm);
   font-family: var(--font-logo);
@@ -63,6 +64,7 @@ footer > * {
 }
 
 .footer-brand .logo-industries {
+  display: block;
   color: var(--clr-primary-text);
 }
 

@@ -23,6 +23,9 @@ export function initForm(): void {
     return;
   }
 
+  // True while a request is in flight, so a second press cannot send twice.
+  let isSubmitting = false;
+
   /**
    * Fields (safe binding including select element)
    */
@@ -126,7 +129,10 @@ export function initForm(): void {
   };
 
   const validateFormUI = () => {
-    const fieldsValid = Object.keys(fields).every((k) => validateFieldUI(k as keyof typeof fields));
+    // map, not every: every() stops at the first invalid field, hiding the other errors.
+    const fieldsValid = Object.keys(fields)
+      .map((k) => validateFieldUI(k as keyof typeof fields))
+      .every(Boolean);
     const privacyValid = validatePrivacyUI();
     return fieldsValid && privacyValid;
   };
@@ -151,9 +157,19 @@ export function initForm(): void {
   /**
    * Submit state
    */
+  // aria-disabled, not disabled: the button stays focusable and clickable, so pressing it on an
+  // incomplete form shows what is missing instead of doing nothing.
+  const setSubmitAvailable = (available: boolean) => {
+    submitButton.setAttribute('aria-disabled', String(!available));
+  };
+
   const updateSubmitState = () => {
-    if (hasActiveLock()) return;
-    submitButton.disabled = !isFormValid();
+    if (hasActiveLock() || isSubmitting) return;
+    setSubmitAvailable(isFormValid());
+  };
+
+  const focusFirstInvalid = () => {
+    contactForm.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus();
   };
 
   /**
@@ -197,6 +213,7 @@ export function initForm(): void {
    */
   const handleSubmit = async (e: SubmitEvent) => {
     e.preventDefault();
+    if (isSubmitting) return;
 
     const formData = new FormData(contactForm);
     const botField = formData.get('bot-field') as string;
@@ -206,16 +223,18 @@ export function initForm(): void {
       return;
     }
 
+    // Validate first: a person pressing send on an empty form must see errors, not a fake success.
+    if (!validateFormUI()) {
+      updateStatus('Correggi gli errori prima di inviare.', 'error');
+      focusFirstInvalid();
+      return;
+    }
+
     const now = Date.now();
     const timeToFill = (now - formLoadTime) / 1000;
 
     if (timeToFill < CONFIG.MIN_FILL_TIME_SECONDS) {
       fakeSuccess();
-      return;
-    }
-
-    if (!validateFormUI()) {
-      updateStatus('Correggi gli errori prima di inviare.', 'error');
       return;
     }
 
@@ -236,9 +255,12 @@ export function initForm(): void {
 
     const originalText = submitButton.textContent || '';
 
+    isSubmitting = true;
     updateStatus('Invio in corso...', 'success');
-    submitButton.disabled = true;
+    setSubmitAvailable(false);
+    submitButton.setAttribute('aria-busy', 'true');
     submitButton.classList.add('loading');
+    submitButton.textContent = 'Invio in corso...';
 
     try {
       const res = await fetch(
@@ -260,12 +282,11 @@ export function initForm(): void {
     } catch {
       updateStatus('Impossibile inviare il messaggio. Riprova più tardi.', 'error');
     } finally {
-      if (!hasActiveLock()) {
-        submitButton.disabled = false;
-        submitButton.classList.remove('loading');
-        submitButton.textContent = originalText;
-        updateSubmitState();
-      }
+      isSubmitting = false;
+      submitButton.removeAttribute('aria-busy');
+      submitButton.classList.remove('loading');
+      submitButton.textContent = originalText;
+      updateSubmitState();
     }
   };
 

@@ -75,13 +75,14 @@ Website: https://zellerindustries.com/
 ### Supporto ai creator
 
 * Infrastruttura e strumenti su misura, per dedicare il tempo ai contenuti
+* Integrazioni attorno al lavoro del creator, per esempio tra il suo sito e Twitch, Discord o YouTube
 
 ## Basi riutilizzabili
 
 Partiamo da software già costruito e lo adattiamo al caso del cliente. Quando serve qualcosa di diverso, lo sviluppiamo su misura.
 
 * Minimaz: generatore di siti statici, base dei siti web di Zeller Industries, incluso questo
-* Menu digitale: il menu online realizzato per Yamas Taverna Greca, pensato per essere riusato da altri ristoranti
+* Menu digitale: un menu online per la ristorazione, pensato per essere riusato da più ristoranti
 
 ## Competenze
 
@@ -95,20 +96,6 @@ Le principali aree di competenza includono:
 * Consulenza IT
 * Ricerca e sviluppo
 * Sicurezza e manutenzione dei sistemi
-
-## Portfolio
-
-### Do Stone
-
-Sviluppo del sito web per Do Stone – Marble and more.
-
-Website: https://dostone.it
-
-### Yamas Taverna Greca
-
-Sviluppo del sito web per Yamas Taverna Greca.
-
-Website: https://yamastavernagreca.it
 
 ## Collaboratori
 

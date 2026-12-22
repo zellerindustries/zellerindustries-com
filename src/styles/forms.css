@@ -280,63 +280,10 @@ input[type='color']::-webkit-color-swatch {
   border-radius: 50%;
 }
 
-button {
-  font-family: var(--font-secondary);
-  font-size: var(--font-size-sm);
-  font-weight: var(--font-weight-semibold);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  min-height: 48px;
-  padding: var(--spacing-xs) var(--spacing-md);
-  border-radius: 0;
-  border: var(--rule);
-  cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: var(--spacing-xs);
-  transition:
-    background-color var(--transition-fast),
-    border-color var(--transition-fast);
-}
-
+/* The submit button is a .btn.primary (buttons.css); only its place in the form column lives here.
+   The margin leaves room for the shadow inside the stretched column. */
 button[type='submit'] {
-  background-color: var(--color-primary);
-  border-color: transparent;
-  color: var(--color-text-on-primary);
-  box-shadow: var(--shadow-hard);
-  /* Leaves room for the hard shadow inside the stretched column. */
   margin-inline-end: var(--shadow-offset);
-}
-
-button[type='submit']:active:not(:disabled) {
-  box-shadow: var(--shadow-hard-pressed);
-  transform: translate(2px, 2px);
-}
-
-button[type='submit']:disabled {
-  background-color: transparent;
-  border: var(--border-disabled);
-  color: var(--color-text-muted);
-  box-shadow: none;
-  transform: none;
-  cursor: not-allowed;
-}
-
-button:focus-visible {
-  outline: 2px solid var(--color-focus);
-  outline-offset: 2px;
-}
-
-/* The ring clears the hard shadow. */
-button[type='submit']:focus-visible {
-  outline-offset: calc(var(--shadow-offset) + 2px);
-}
-
-button[type='reset'] {
-  background-color: transparent;
-  color: var(--color-text);
-  border-color: var(--color-text);
 }
 
 /* Hover-only effects are gated behind (hover: hover) so tapping a control
@@ -349,10 +296,6 @@ button[type='reset'] {
   /* Checked boxes keep the orange fill; this outranks the generic tint above. */
   input[type='checkbox']:checked:hover:not(:disabled),
   input[type='radio']:checked:hover:not(:disabled) {
-    background-color: var(--color-primary-hover);
-  }
-
-  button[type='submit']:hover:not(:disabled) {
     background-color: var(--color-primary-hover);
   }
 }
@@ -376,14 +319,14 @@ button[type='reset'] {
   color: var(--clr-error-text);
 }
 
-/* Submitting also disables the button; keep the orange, shadowed look so it reads as
-   busy rather than unavailable, and ring-fence it from the dashed disabled style. */
+/* Submitting also marks the button unavailable (aria-disabled); keep the orange, raised look so it
+   reads as busy rather than unavailable, and ring-fence it from the dashed disabled style. */
 button[type='submit'].loading {
   background-color: var(--color-primary);
   border: var(--rule);
   border-color: transparent;
   color: var(--color-text-on-primary);
-  box-shadow: var(--shadow-hard);
+  box-shadow: var(--btn-depth-rest) var(--btn-depth-rest) 0 var(--color-btn-edge-primary);
   opacity: 0.7;
   cursor: wait;
 }
@@ -424,25 +367,18 @@ button[type='submit'].loading {
 @media (prefers-reduced-motion: reduce) {
   :is(input, select, textarea),
   input[type='checkbox'],
-  input[type='radio'],
-  button {
+  input[type='radio'] {
     transition-duration: 0.01ms;
   }
 
   input[type='checkbox']:active,
-  input[type='radio']:active,
-  button[type='submit']:active:not(:disabled) {
+  input[type='radio']:active {
     transform: none;
   }
 }
 
 @media (forced-colors: active) {
-  button {
-    border-color: ButtonText;
-  }
-
-  :is(input, select, textarea):disabled,
-  button[type='submit']:disabled {
+  :is(input, select, textarea):disabled {
     border-color: GrayText;
   }
 }

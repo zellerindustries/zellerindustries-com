@@ -59,13 +59,23 @@
 /* ------------------------------
    BASE INTERACTION STATES
 ------------------------------ */
-/* Only the shadowed button moves when pressed. */
-.btn.primary:not([aria-disabled='true'], :disabled):active {
-  transform: translate(2px, 2px);
-  box-shadow: var(--shadow-hard-pressed);
+/* Buttons in the page content cast a hard shadow; header and bottom-bar cells stay flat. */
+:where(main) .btn {
+  --btn-depth: var(--btn-depth-rest);
+  --btn-edge: var(--color-btn-edge);
+
+  box-shadow: var(--btn-depth) var(--btn-depth) 0 var(--btn-edge);
 }
 
-/* Unshadowed buttons stay put and fill orange when pressed. */
+:where(main) .btn.primary {
+  --btn-edge: var(--color-btn-edge-primary);
+}
+
+:where(main) .btn:not([aria-disabled='true'], :disabled):active {
+  --btn-depth: var(--btn-depth-down);
+}
+
+/* Neutral buttons fill orange when pressed. */
 .btn:not(.primary, [aria-disabled='true'], :disabled):active {
   background-color: var(--color-primary);
   border-color: var(--color-primary);
@@ -84,14 +94,13 @@
 
 /* ------------------------------
    PRIMARY BUTTON (FILLED)
-   Orange fill with dark text and a hard shadow. The border is transparent so
+   Orange fill with dark text. The border is transparent so
    forced-colours mode still shows an edge; it keeps the height equal to the others.
 ------------------------------ */
 .btn.primary {
   background-color: var(--color-primary);
   border-color: transparent;
   color: var(--color-text-on-primary);
-  box-shadow: var(--shadow-hard);
 }
 
 .btn.primary .icon {
@@ -99,8 +108,8 @@
 }
 
 /* The ring clears the hard shadow so it never sits on the shadow colour. */
-.btn.primary:focus-visible {
-  outline-offset: calc(var(--shadow-offset) + 2px);
+:where(main) .btn:focus-visible {
+  outline-offset: calc(var(--btn-depth-raised) + 2px);
 }
 
 /* ------------------------------
@@ -170,10 +179,29 @@
    NARROW SCREENS
 ------------------------------ */
 @media (max-width: 768px) {
-  /* Full width leaves room on the right for the hard shadow, so it is not clipped. */
+  /* Full width leaves room on the right for the shadow, so it is not clipped. */
   .btn.cta {
     width: 100%;
     margin-inline-end: var(--shadow-offset);
+  }
+}
+
+/* ------------------------------
+   BUTTON TRAVEL
+   Lifts on hover and sinks into its shadow when pressed, like a physical key.
+   Reduced motion keeps the colour and shadow feedback only.
+------------------------------ */
+@media (prefers-reduced-motion: no-preference) {
+  :where(main) .btn:not([aria-disabled='true'], :disabled):active {
+    transform: translate(var(--btn-press), var(--btn-press));
+    transition-duration: var(--transition-press);
+  }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  :where(main) .btn:not([aria-disabled='true'], :disabled):hover:not(:active) {
+    transform: translate(var(--btn-lift), var(--btn-lift));
+    --btn-depth: var(--btn-depth-raised);
   }
 }
 
@@ -185,10 +213,6 @@
   .btn .icon,
   .link {
     transition-duration: 0.01ms;
-  }
-
-  .btn.primary:not([aria-disabled='true'], :disabled):active {
-    transform: none;
   }
 }
 

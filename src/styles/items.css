@@ -59,6 +59,33 @@
   text-underline-offset: 4px;
 }
 
+/* The title link covers the whole item, so the hover border matches what is clickable and the
+   target is far larger than the title text. Other links inside an item stay above the cover. */
+.item:has(:is(h2, h3) a) {
+  position: relative;
+}
+
+.item :is(h2, h3) a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.item a:not(:is(h2, h3) a) {
+  position: relative;
+  z-index: 1;
+}
+
+/* The ring moves from the title text to the whole item it opens. */
+.item:has(:is(h2, h3) a:focus-visible) {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+.item :is(h2, h3) a:focus-visible {
+  outline: none;
+}
+
 /* Fixed proportions come from the width/height attributes, so nothing shifts while loading. */
 .item img {
   width: 100%;

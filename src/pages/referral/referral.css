@@ -44,6 +44,11 @@
   margin-top: 0.5rem;
 }
 
+/* Keeps the buttons and their shadows clear of the text above. */
+p + .btn-container {
+  margin-top: var(--spacing-md);
+}
+
 /* Numerazione Step */
 .step-badge {
   display: inline-flex;

@@ -98,6 +98,7 @@
    BRAND LOGO
 ------------------------------ */
 #brand {
+  min-width: 44px; /* touch target; the logo itself is narrower */
   padding-block: var(--spacing-sm);
   display: inline-flex;
   align-items: center;
@@ -147,6 +148,11 @@
    assistive tech; the open and closed layout lives in responsive.css.
 ------------------------------ */
 @media (max-width: 768px) {
+  /* The toggle is a header cell, so it sits flush with the screen edge. */
+  #header-container {
+    padding-inline-end: 0;
+  }
+
   #nav-toggle {
     display: block;
     position: absolute;
@@ -236,8 +242,10 @@
   outline-color: var(--color-text-on-primary);
 }
 
-#main-nav a.btn.secondary:active {
-  background: var(--color-primary-hover);
+/* Pressed darkens past hover (same hue), so the press differs from the hover it follows. */
+#main-nav a.btn.secondary:active,
+#main-nav a.btn.secondary:hover:active {
+  background: color-mix(in srgb, var(--color-primary) 80%, var(--color-bg));
 }
 
 /* The #nav-toggle ~ prefix only matches the specificity of #nav-toggle:checked ~ #nav-toggle-label,

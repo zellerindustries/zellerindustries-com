@@ -109,12 +109,13 @@ main > section:last-of-type > .section-closing :is(h2, p) {
   color: var(--color-text-on-primary);
 }
 
-/* The button inverts on the band: page background fill, text label, hard shadow. */
+/* The button inverts on the band: page background fill, text label, dark orange shadow. */
 main > section:last-of-type > .section-closing .btn.primary {
+  --btn-edge: var(--color-btn-edge-primary);
+
   background-color: var(--color-bg);
   border-color: var(--color-text);
   color: var(--color-text);
-  box-shadow: var(--shadow-hard);
 }
 
 main > section:last-of-type > .section-closing .btn.primary .icon {
@@ -151,14 +152,6 @@ main > section:last-of-type > .section-closing .btn.primary:focus-visible {
 
 .list > * {
   width: 100%;
-}
-
-/* The rest-state shadow above outranks .btn.primary:active, so pressed is restated here. */
-main
-  > section:last-of-type
-  > .section-closing
-  .btn.primary:not([aria-disabled='true'], :disabled):active {
-  box-shadow: var(--shadow-hard-pressed);
 }
 
 /* Hover inverts to cream like every neutral control. */

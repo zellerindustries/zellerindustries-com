@@ -136,6 +136,7 @@ body {
 
 /* Semantic defined terms via custom boolean attribute selector */
 #legal-document [data-legal-term] {
+  background-color: transparent; /* replaces the browser's yellow <mark> */
   border-bottom: var(--rule);
   padding: 2px 6px;
   color: var(--doc-text-main);
@@ -165,9 +166,9 @@ body {
   border: var(--rule);
 }
 
-/* Automatic prepending of "Article X — " to section titles (h2) */
+/* Automatic prepending of "Articolo X — " to section titles (h2) */
 #legal-document .legal-body > section > h2::before {
-  content: 'Article ' counter(article-counter) ' — ';
+  content: 'Articolo ' counter(article-counter) ' — ';
   color: var(--doc-primary);
   font-weight: 700;
 }

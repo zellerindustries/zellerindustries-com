@@ -104,7 +104,9 @@ body {
   text-transform: uppercase;
   padding: var(--spacing-xs) var(--spacing-md);
   border: var(--rule-width) solid transparent;
-  box-shadow: var(--shadow-hard);
+  --btn-depth: var(--btn-depth-rest);
+
+  box-shadow: var(--btn-depth) var(--btn-depth) 0 var(--color-btn-edge-primary);
   text-decoration: none;
   transition:
     background-color var(--transition-fast),
@@ -113,14 +115,28 @@ body {
 }
 
 .button:active {
-  box-shadow: var(--shadow-hard-pressed);
-  transform: translate(2px, 2px);
+  --btn-depth: var(--btn-depth-down);
+}
+
+/* Same travel as the main site buttons: lift on hover, sink on press. */
+@media (prefers-reduced-motion: no-preference) {
+  .button:active {
+    transform: translate(var(--btn-press), var(--btn-press));
+    transition-duration: var(--transition-press);
+  }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .button:hover:not(:active) {
+    transform: translate(var(--btn-lift), var(--btn-lift));
+    --btn-depth: var(--btn-depth-raised);
+  }
 }
 
 /* Same ring as .btn.primary: focus colour, clear of the hard shadow. */
 .button:focus-visible {
   outline: 2px solid var(--color-focus);
-  outline-offset: calc(var(--shadow-offset) + 2px);
+  outline-offset: calc(var(--btn-depth-raised) + 2px);
 }
 
 /* Forced-colors mode drops fills and shadows; keep an edge that can show. */
@@ -148,9 +164,5 @@ a:focus-visible,
   *::before,
   *::after {
     transition-duration: 0.01ms !important;
-  }
-
-  .button:active {
-    transform: none;
   }
 }
