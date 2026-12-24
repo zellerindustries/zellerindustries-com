@@ -36,7 +36,7 @@
       "__INSTAGRAM_URL__": "https://www.instagram.com/zellerindustries_",
       "__FACEBOOK_URL__": "https://www.facebook.com/zellerindustries",
       "__VAT__": "IT03209750649",
-      "__ROBOTS__": "index, follow"
+      "__ROBOTS__": "noindex, nofollow"
     },
     "css": {
       "bundling": true,
