@@ -1,9 +1,8 @@
 @font-face {
   font-display: block;
   font-family: 'bootstrap-icons';
-  src:
-    url('../../node_modules/bootstrap-icons/font/fonts/bootstrap-icons.woff2') format('woff2'),
-    url('../../node_modules/bootstrap-icons/font/fonts/bootstrap-icons.woff') format('woff');
+  /* Subset of the icons below: run `pnpm run icons` after adding one. */
+  src: url('/fonts/bootstrap-icons.woff2') format('woff2');
 }
 
 [class*='icon']::before {

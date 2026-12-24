@@ -222,6 +222,11 @@ input[type='radio']:checked:disabled::after {
    with normal text flow. */
 .checkbox-row label {
   display: block;
+
+  /* A consent sentence, not a field name: no capitals or tracking. */
+  font-weight: var(--font-weight-medium);
+  letter-spacing: normal;
+  text-transform: none;
 }
 
 .checkbox-row .input-error {
@@ -347,6 +352,11 @@ button[type='submit'].loading {
   color: var(--clr-error-text);
 }
 
+#form-status.pending {
+  border: var(--rule-thin);
+  color: var(--color-text);
+}
+
 #form-status.success {
   background-color: color-mix(in srgb, var(--color-success) 10%, transparent);
   color: var(--clr-success-text);
@@ -381,4 +391,12 @@ button[type='submit'].loading {
   :is(input, select, textarea):disabled {
     border-color: GrayText;
   }
+}
+
+/* Heading and intro share the form's column and its left edge. */
+#contact-form-section > :is(h1, p) {
+  width: 100%;
+  max-width: 640px;
+  margin-inline: auto;
+  text-align: start;
 }

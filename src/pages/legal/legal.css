@@ -387,3 +387,15 @@ body {
     color: #555555;
   }
 }
+
+/* Phones: give the text the width that nested padding was taking. */
+@media (max-width: 480px) {
+  #legal-document {
+    padding-inline: var(--spacing-sm);
+  }
+
+  #legal-document article,
+  #legal-document .legal-body > section {
+    padding-inline: var(--spacing-xs);
+  }
+}

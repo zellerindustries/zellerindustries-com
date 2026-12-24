@@ -115,7 +115,7 @@
   }
 
   /* The current cell is orange, so it darkens instead of inverting. */
-  #bottom-bar .btn[aria-current='page']:hover {
+  #bottom-bar .btn[aria-current]:hover {
     background: var(--color-primary-hover);
     color: var(--color-text-on-primary);
   }
@@ -143,26 +143,15 @@
    -------------------------------------------------------------------------- */
 
 /* Scoped with #bottom-bar so the cell stays orange on hover too. */
-#bottom-bar .btn[aria-current='page'] {
+#bottom-bar .btn[aria-current] {
   color: var(--color-text-on-primary);
   background: var(--color-primary);
 }
 
-#bottom-bar .btn[aria-current='page']:focus-visible {
+#bottom-bar .btn[aria-current]:focus-visible {
   outline-color: var(--color-text-on-primary);
 }
 
-#bottom-bar .btn[aria-current='page']:active {
+#bottom-bar .btn[aria-current]:active {
   background: var(--color-primary-hover);
-}
-
-/* ------------------------------
-   FORCED COLOURS
-   Fills are removed, so the current cell is marked with an underline.
------------------------------- */
-@media (forced-colors: active) {
-  #bottom-bar .btn[aria-current='page'] {
-    text-decoration: underline;
-    text-decoration-thickness: 3px;
-  }
 }

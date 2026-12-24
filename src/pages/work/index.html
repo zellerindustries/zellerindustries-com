@@ -2,10 +2,14 @@
 <html lang="it" data-lang="it">
   <head>
     <meta charset="UTF-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'inline-speculation-rules'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'"
+    />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta http-equiv="content-language" content="it-IT" />
 
-    <title>Lavori – Zeller Industries</title>
+    <title>Progetti e software pubblicati – Zeller Industries</title>
     <meta
       name="description"
       content="Gli strumenti costruiti e mantenuti da Zeller Industries, a partire da Minimaz, il nostro generatore di siti statici."
@@ -21,7 +25,7 @@
     <meta name="theme-color" content="#cc6600" />
 
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="Lavori – Zeller Industries" />
+    <meta property="og:title" content="Progetti e software pubblicati – Zeller Industries" />
     <meta
       property="og:description"
       content="Gli strumenti costruiti e mantenuti da Zeller Industries."
@@ -30,10 +34,25 @@
     <meta property="og:site_name" content="Zeller Industries" />
     <meta property="og:locale" content="it_IT" />
     <meta property="og:image" content="__SITE_URL__/assets/og-cover.webp" />
+    <meta name="twitter:card" content="summary_large_image" />
 
     <link rel="canonical" href="__SITE_URL__/work" />
     <link rel="icon" href="/favicon.ico" type="image/x-icon" />
 
+    <link
+      rel="preload"
+      href="/fonts/roboto-latin-wght-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="/fonts/oxanium-latin-wght-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
     <link rel="stylesheet" href="/style.css" />
     <script type="speculationrules">
       {
@@ -43,6 +62,9 @@
   </head>
 
   <body>
+    <script src="/preferences.js"></script>
+    <a href="#main" class="skip-link">Vai al contenuto</a>
+    <!-- block: header -->
     <header id="site-header">
       <div id="header-container">
         <!-- Logo Area -->
@@ -61,21 +83,22 @@
         <nav id="main-nav" aria-label="Navigazione principale">
           <ul class="reset">
             <li><a href="/services">Servizi</a></li>
-            <li><a href="/work" aria-current="page">Lavori</a></li>
+            <li><a aria-current="page">Lavori</a></li>
             <li><a href="/about">Azienda</a></li>
             <li><a href="/contact" class="btn secondary">Contatti</a></li>
           </ul>
         </nav>
       </div>
     </header>
+    <!-- /block -->
 
-    <main>
+    <main id="main">
       <section id="hero" aria-labelledby="hero-title">
         <div class="hero-container">
           <div class="hero-content">
             <p class="eyebrow">Lavori</p>
             <h1 id="hero-title">Progetti pubblicati e in uso</h1>
-            <p class="lead">Gli strumenti che costruiamo, manteniamo e usiamo noi per primi.</p>
+            <p class="lead">Quello che costruiamo, manteniamo e usiamo noi per primi.</p>
           </div>
         </div>
       </section>
@@ -86,11 +109,11 @@
             <h2 id="own-title">Un progetto nostro</h2>
           </div>
 
-          <ul class="reset item-grid single">
+          <ul class="reset item-grid feature">
             <li class="item">
               <img
                 src="/assets/portfolio/minimaz.webp"
-                loading="lazy"
+                fetchpriority="high"
                 decoding="async"
                 width="1201"
                 height="629"
@@ -116,6 +139,7 @@
     </main>
 
     <!-- FOOTER -->
+    <!-- block: footer -->
     <footer id="site-footer" role="contentinfo">
       <div class="footer-top">
         <div class="footer-container">
@@ -126,6 +150,7 @@
               <span class="logo-industries">INDUSTRIES</span>
             </a>
             <p class="footer-desc">Immagina. Sviluppa. Pubblica.</p>
+            <p class="company-details">Operiamo in Italia.</p>
             <p class="company-details">P.IVA __VAT__</p>
           </div>
 
@@ -147,10 +172,25 @@
           <div class="footer-col">
             <h2 class="footer-title">Azienda</h2>
             <ul class="footer-links">
-              <li><a href="/work">Lavori</a></li>
+              <li><a aria-current="page">Lavori</a></li>
               <li><a href="/about">Azienda</a></li>
-              <li><a href="/contact">Contatti</a></li>
+              <li><a href="/business">Per le aziende</a></li>
+              <li><a href="/personal">Per privati e creator</a></li>
+              <li><a href="/faq">Domande frequenti</a></li>
               <li><a href="__STORE_URL__" rel="noopener noreferrer">Store</a></li>
+            </ul>
+          </div>
+
+          <!-- Contatti -->
+          <div class="footer-col">
+            <h2 class="footer-title">Contatti</h2>
+            <ul class="footer-links">
+              <li><a href="__PHONE_URL__">__PHONE__</a></li>
+              <li>
+                <a href="__WHATSAPP_URL__" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+              </li>
+              <li><a href="/form">Modulo di contatto</a></li>
+              <li><a href="/contact">Tutti i contatti</a></li>
             </ul>
           </div>
 
@@ -170,12 +210,9 @@
               <li>
                 <a href="__FACEBOOK_URL__" target="_blank" rel="noopener noreferrer">Facebook</a>
               </li>
-              <li>
-                <a href="__WHATSAPP_URL__" target="_blank" rel="noopener noreferrer">WhatsApp</a>
-              </li>
             </ul>
             <div class="back-to-top-wrapper">
-              <a href="#top" aria-label="Torna all'inizio della pagina">
+              <a href="#top">
                 <i class="icon arrow-up" aria-hidden="true"></i>
                 <span>Torna su</span>
               </a>
@@ -189,8 +226,39 @@
         <div class="footer-container">
           <div class="legal-info">
             <p>&copy; 2026 Zeller Industries. Tutti i diritti riservati.</p>
-            <p class="company-details">P.IVA: __VAT__</p>
+            <p class="company-details">__LEGAL_NAME__</p>
+            <p class="company-details">P.IVA: __VAT__ · REA: __REA__</p>
+            <p class="company-details">Email: <a href="mailto:__EMAIL__">__EMAIL__</a></p>
           </div>
+          <details class="preferences" id="preferences" hidden>
+            <summary>Preferenze di visualizzazione</summary>
+            <div class="preferences-fields">
+              <label class="preferences-field">
+                <span>Tema</span>
+                <select name="theme">
+                  <option value="">Come il dispositivo</option>
+                  <option value="light">Chiaro</option>
+                  <option value="dark">Scuro</option>
+                </select>
+              </label>
+              <label class="preferences-field">
+                <span>Contrasto</span>
+                <select name="contrast">
+                  <option value="">Come il dispositivo</option>
+                  <option value="standard">Standard</option>
+                  <option value="more">Alto</option>
+                </select>
+              </label>
+              <label class="preferences-field">
+                <span>Animazioni</span>
+                <select name="motion">
+                  <option value="">Come il dispositivo</option>
+                  <option value="full">Attive</option>
+                  <option value="reduce">Ridotte</option>
+                </select>
+              </label>
+            </div>
+          </details>
           <nav class="legal-links" aria-label="Informazioni legali">
             <a href="/legal/privacy">Privacy</a>
             <a href="/legal/terms">Termini</a>
@@ -200,8 +268,10 @@
         </div>
       </div>
     </footer>
+    <!-- /block -->
 
     <!-- BOTTOM BAR FLOATING -->
+    <!-- block: bottom-bar -->
     <nav id="bottom-bar" aria-label="Navigazione rapida mobile">
       <div class="bottom-bar-container">
         <a href="/" class="btn">
@@ -220,5 +290,7 @@
         </a>
       </div>
     </nav>
+    <!-- /block -->
+    <script type="module" src="/nav.js"></script>
   </body>
 </html>

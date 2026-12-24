@@ -1,6 +1,6 @@
 import { CONFIG, type ContactFormData } from './form-types.js';
 import { validators } from './form-validators.js';
-import { debounce, sanitize } from './form-utils.js';
+import { sanitize } from './form-utils.js';
 
 /* ==========================================
    FORM INITIALIZATION
@@ -59,6 +59,8 @@ export function initForm(): void {
 
   const hasActiveLock = () => getRemainingLockTime() > 0;
 
+  const startLock = () => localStorage.setItem(CONFIG.LOCK_KEY, Date.now().toString());
+
   /**
    * Character Counter
    */
@@ -101,13 +103,6 @@ export function initForm(): void {
   /**
    * Validation
    */
-  const isFieldValid = (name: keyof typeof fields) => !validators[name](fields[name].value.trim());
-
-  const isPrivacyValid = () => privacyField.checked;
-
-  const isFormValid = () =>
-    Object.keys(fields).every((k) => isFieldValid(k as keyof typeof fields)) && isPrivacyValid();
-
   const validateFieldUI = (name: keyof typeof fields) => {
     const field = fields[name];
     const error = validators[name](field.value.trim());
@@ -121,7 +116,10 @@ export function initForm(): void {
 
   const validatePrivacyUI = () => {
     if (!privacyField.checked) {
-      setFieldError(privacyField, 'Devi accettare la Privacy Policy per continuare.');
+      setFieldError(
+        privacyField,
+        "Conferma di aver letto l'Informativa sulla Privacy per continuare.",
+      );
       return false;
     }
     clearFieldError(privacyField);
@@ -140,12 +138,16 @@ export function initForm(): void {
   /**
    * UI State
    */
+  const clearStatus = () => {
+    statusDiv.textContent = '';
+    statusDiv.className = '';
+  };
+
   const showSuccessUI = () => {
     contactForm.style.display = 'none';
     successScreen.hidden = false;
     successScreen.classList.add('active');
-    statusDiv.textContent = '';
-    statusDiv.className = '';
+    clearStatus();
   };
 
   const showFormUI = () => {
@@ -163,11 +165,6 @@ export function initForm(): void {
     submitButton.setAttribute('aria-disabled', String(!available));
   };
 
-  const updateSubmitState = () => {
-    if (hasActiveLock() || isSubmitting) return;
-    setSubmitAvailable(isFormValid());
-  };
-
   const focusFirstInvalid = () => {
     contactForm.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus();
   };
@@ -175,11 +172,28 @@ export function initForm(): void {
   /**
    * Status
    */
-  const updateStatus = (msg: string, type: 'error' | 'success') => {
+  const updateStatus = (msg: string, type: 'error' | 'success' | 'pending') => {
     statusDiv.textContent = msg;
     statusDiv.className = '';
     statusDiv.classList.add('active', type);
   };
+
+  const invalidMessage = 'Correggi gli errori prima di inviare.';
+
+  // The summary must not outlive the errors it summarises.
+  const clearSummary = () => {
+    if (statusDiv.textContent !== invalidMessage) return;
+    if (contactForm.querySelector('[aria-invalid="true"]')) return;
+    clearStatus();
+  };
+
+  // Typing during a send would be wiped by the reset that follows it.
+  const setTextLocked = (locked: boolean) => {
+    for (const field of [nameField, emailField, messageField]) field.readOnly = locked;
+  };
+
+  // The pressed button disappears with the form, so focus moves to the confirmation.
+  const focusSuccess = () => successScreen.querySelector<HTMLElement>('h2')?.focus();
 
   /**
    * Counter
@@ -201,12 +215,22 @@ export function initForm(): void {
   };
 
   /**
-   * Fake success (bot protection)
+   * Success: the same ending for a real send and for a silently dropped bot.
    */
-  const fakeSuccess = () => {
-    localStorage.setItem(CONFIG.LOCK_KEY, Date.now().toString());
+  const completeSubmission = () => {
+    startLock();
+    resetFormUI();
     showSuccessUI();
+    focusSuccess();
   };
+
+  /**
+   * Preselect
+   */
+  const wantedSubject = new URLSearchParams(window.location.search).get('subject');
+  if ([...fields.subject.options].some((option) => option.value === wantedSubject)) {
+    fields.subject.value = wantedSubject ?? '';
+  }
 
   /**
    * Submit
@@ -219,13 +243,13 @@ export function initForm(): void {
     const botField = formData.get('bot-field') as string;
 
     if (botField) {
-      fakeSuccess();
+      completeSubmission();
       return;
     }
 
     // Validate first: a person pressing send on an empty form must see errors, not a fake success.
     if (!validateFormUI()) {
-      updateStatus('Correggi gli errori prima di inviare.', 'error');
+      updateStatus(invalidMessage, 'error');
       focusFirstInvalid();
       return;
     }
@@ -234,7 +258,7 @@ export function initForm(): void {
     const timeToFill = (now - formLoadTime) / 1000;
 
     if (timeToFill < CONFIG.MIN_FILL_TIME_SECONDS) {
-      fakeSuccess();
+      completeSubmission();
       return;
     }
 
@@ -256,11 +280,12 @@ export function initForm(): void {
     const originalText = submitButton.textContent || '';
 
     isSubmitting = true;
-    updateStatus('Invio in corso...', 'success');
+    updateStatus('Invio in corso…', 'pending');
+    setTextLocked(true);
     setSubmitAvailable(false);
     submitButton.setAttribute('aria-busy', 'true');
     submitButton.classList.add('loading');
-    submitButton.textContent = 'Invio in corso...';
+    submitButton.textContent = 'Invio in corso…';
 
     try {
       const res = await fetch(
@@ -269,35 +294,37 @@ export function initForm(): void {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(data),
+          signal: AbortSignal.timeout(CONFIG.REQUEST_TIMEOUT_MS),
         },
       );
 
       if (!res.ok) throw new Error();
 
-      localStorage.setItem(CONFIG.LOCK_KEY, Date.now().toString());
-
-      resetFormUI();
-      showSuccessUI();
+      completeSubmission();
       formLoadTime = Date.now();
     } catch {
       updateStatus('Impossibile inviare il messaggio. Riprova più tardi.', 'error');
     } finally {
       isSubmitting = false;
+      setTextLocked(false);
       submitButton.removeAttribute('aria-busy');
       submitButton.classList.remove('loading');
       submitButton.textContent = originalText;
-      updateSubmitState();
+      setSubmitAvailable(!hasActiveLock());
     }
   };
 
   /**
    * Events
    */
-  const debouncedUpdate = debounce(updateSubmitState, CONFIG.DEBOUNCE_MS);
-
   Object.entries(fields).forEach(([key, field]) => {
     field.addEventListener('input', () => {
-      debouncedUpdate();
+      // Clear a shown error as soon as the value is valid. Clearing it on blur moves the page
+      // under the pointer, and the click that caused the blur is lost.
+      if (field.getAttribute('aria-invalid') === 'true') {
+        validateFieldUI(key as keyof typeof fields);
+        clearSummary();
+      }
       if (key === 'message') updateCounter();
     });
 
@@ -308,12 +335,12 @@ export function initForm(): void {
 
   // Checkbox needs its own listener since it's not part of `fields`
   privacyField.addEventListener('change', () => {
-    debouncedUpdate();
-    if (!privacyField.checked) {
-      validatePrivacyUI();
-    } else {
-      clearFieldError(privacyField);
-    }
+    validatePrivacyUI();
+    clearSummary();
+  });
+
+  window.addEventListener('beforeunload', (event) => {
+    if (fields.message.value.trim()) event.preventDefault();
   });
 
   /**
@@ -325,9 +352,8 @@ export function initForm(): void {
     showFormUI();
   }
 
-  contactForm.removeEventListener('submit', handleSubmit);
   contactForm.addEventListener('submit', handleSubmit);
 
-  updateSubmitState();
+  setSubmitAvailable(!hasActiveLock());
   updateCounter();
 }

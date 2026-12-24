@@ -23,7 +23,7 @@ const ERROR_MAP: Readonly<Record<string, ErrorDetail>> = Object.freeze({
   },
   '408': {
     title: 'Tempo di attesa scaduto',
-    description: 'La connessione ha impiopato troppo tempo. Riprova a caricare la pagina.',
+    description: 'La connessione ha impiegato troppo tempo. Riprova a caricare la pagina.',
   },
   '429': {
     title: 'Troppe richieste',

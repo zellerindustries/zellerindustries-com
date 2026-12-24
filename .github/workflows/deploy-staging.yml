@@ -7,7 +7,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: production
+  group: staging
   cancel-in-progress: true
 jobs:
   build:
@@ -43,6 +43,7 @@ jobs:
           name: dist
           path: dist/
           retention-days: 1
+          include-hidden-files: true
 
   deploy:
     name: Deploy

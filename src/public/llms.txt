@@ -4,9 +4,9 @@
 
 ## Azienda
 
-Zeller Industries opera nello sviluppo di soluzioni software su misura, consulenza IT, manutenzione e assistenza tecnica, ricerca e sviluppo, formazione, automazione e supporto ai creator.
+Zeller Industries opera nello sviluppo di soluzioni software su misura, consulenza IT, manutenzione e assistenza tecnica, ricerca e sviluppo, formazione, automazione e supporto ai creator. Opera in Italia.
 
-La società si rivolge principalmente ad aziende che necessitano di progettazione e sviluppo di sistemi digitali personalizzati, ottimizzazione tecnologica e supporto continuativo.
+Lavora con aziende (PMI, studi professionali, agenzie, startup) e con privati, liberi professionisti e creator.
 
 Primo colloquio e audit gratuiti. Risposta entro 24 ore lavorative.
 
@@ -14,12 +14,75 @@ Website: https://zellerindustries.com/
 
 ## Pagine
 
-* Home: https://zellerindustries.com/
-* Servizi: https://zellerindustries.com/services
-* Lavori: https://zellerindustries.com/work
-* Azienda: https://zellerindustries.com/about
-* Contatti: https://zellerindustries.com/contact
-* Richiesta di audit gratuito: https://zellerindustries.com/form
+* [Home](https://zellerindustries.com/)
+* [Servizi](https://zellerindustries.com/services)
+* [Lavori](https://zellerindustries.com/work)
+* [Azienda](https://zellerindustries.com/about)
+* [Per le aziende](https://zellerindustries.com/business)
+* [Per privati e creator](https://zellerindustries.com/personal)
+* [Domande frequenti](https://zellerindustries.com/faq)
+* [Contatti](https://zellerindustries.com/contact)
+* [Richiesta di audit gratuito](https://zellerindustries.com/form)
+
+## Pagine dei servizi
+
+* [Sviluppo software](https://zellerindustries.com/services/software-development)
+* [Consulenza IT](https://zellerindustries.com/services/consulting)
+* [Manutenzione e assistenza](https://zellerindustries.com/services/maintenance-and-support)
+* [Ricerca e sviluppo](https://zellerindustries.com/services/research-and-development)
+* [Formazione](https://zellerindustries.com/services/training)
+* [Automazione](https://zellerindustries.com/services/automation)
+* [Supporto ai creator](https://zellerindustries.com/services/creator-support)
+
+## Domande frequenti
+
+### Lavorate solo con le aziende?
+
+No. Lavoriamo con PMI, professionisti, agenzie, startup, creator e privati.
+
+### Quanto costa un progetto?
+
+Non abbiamo un listino: ogni progetto è diverso. Dopo il primo colloquio e l’audit, gratuiti, ricevi una proposta con obiettivi, tempi e costi. Il costo dipende da cosa va costruito, da cosa si può riutilizzare e dalle integrazioni necessarie.
+
+### In quanto tempo rispondete?
+
+Entro 24 ore lavorative.
+
+### Quanto tempo serve per andare online?
+
+Se una delle nostre basi riutilizzabili è sufficiente, la messa online richiede pochi minuti. Per lo sviluppo su misura i tempi sono indicati nella proposta.
+
+### Devo avere competenze tecniche?
+
+No. Spieghiamo ogni scelta in modo comprensibile.
+
+### Cosa succede dopo la pubblicazione?
+
+Possiamo occuparci di manutenzione e monitoraggio e, su richiesta, di marketing.
+
+### Chi lavora al progetto?
+
+Siamo una micro-impresa: parli sempre con la stessa persona. Per illustrazione, grafica e marketing collaboriamo con professionisti esterni.
+
+### Potete intervenire su un sistema esistente?
+
+Sì, anche per aggiornare o modernizzare quello che hai già. Si parte da un’analisi.
+
+### Cos’è una base riutilizzabile?
+
+È software che abbiamo già costruito e che adattiamo al tuo caso, come Minimaz per i siti web. Se serve qualcosa di diverso, lo sviluppiamo su misura.
+
+### Come si svolge un progetto?
+
+In cinque passi: ascolto e audit, proposta, sviluppo a cicli con demo, test e rilascio, supporto e crescita.
+
+### Usate software open source?
+
+Sì, è il nostro punto di partenza, perché è verificabile ed estendibile.
+
+### Come posso contattarvi?
+
+Per telefono, su WhatsApp o con il modulo di contatto, dove puoi richiedere l’audit gratuito.
 
 ## Come lavoriamo
 
@@ -51,9 +114,9 @@ Website: https://zellerindustries.com/
 
 * Monitoraggio e supporto continuo
 * Aggiornamenti software e patch di sicurezza
-* Ottimizzazione delle performance
+* Siti e programmi più veloci
 * Scalabilità dei sistemi
-* Backup e disaster recovery
+* Backup e ripristino dopo un guasto
 * Sicurezza dei dati
 
 ### Ricerca e sviluppo
@@ -119,9 +182,11 @@ https://store.zellerindustries.com
 
 ## Contatti
 
-Email: [info@zellerindustries.com](mailto:info@zellerindustries.com)
+Telefono: +39 351 387 8958
 
 WhatsApp: https://wa.me/393513878958
+
+Modulo di contatto: https://zellerindustries.com/form
 
 ## Social
 

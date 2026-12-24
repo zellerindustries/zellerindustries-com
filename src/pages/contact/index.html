@@ -2,13 +2,17 @@
 <html lang="it" data-lang="it">
   <head>
     <meta charset="UTF-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'inline-speculation-rules'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'"
+    />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta http-equiv="content-language" content="it-IT" />
 
-    <title>Contatti – Zeller Industries | Sviluppo Software e Consulenza IT</title>
+    <title>Contatti: telefono, WhatsApp e modulo – Zeller Industries</title>
     <meta
       name="description"
-      content="Contatta Zeller Industries per progetti di sviluppo software su misura, consulenza IT e ricerca e sviluppo."
+      content="Contatta Zeller Industries per progetti di sviluppo software su misura, consulenza IT e ricerca e sviluppo in Italia."
     />
     <meta
       name="robots"
@@ -31,11 +35,26 @@
     <meta property="og:site_name" content="Zeller Industries" />
     <meta property="og:locale" content="it_IT" />
     <meta property="og:image" content="__SITE_URL__/assets/og-cover.webp" />
+    <meta name="twitter:card" content="summary_large_image" />
 
     <link rel="canonical" href="__SITE_URL__/contact" />
     <link rel="icon" href="/favicon.ico" type="image/x-icon" />
 
     <!-- CSS -->
+    <link
+      rel="preload"
+      href="/fonts/roboto-latin-wght-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="/fonts/oxanium-latin-wght-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
     <link rel="stylesheet" href="/style.css" />
     <script type="speculationrules">
       {
@@ -45,6 +64,9 @@
   </head>
 
   <body>
+    <script src="/preferences.js"></script>
+    <a href="#main" class="skip-link">Vai al contenuto</a>
+    <!-- block: header -->
     <header id="site-header">
       <div id="header-container">
         <!-- Logo Area -->
@@ -65,13 +87,14 @@
             <li><a href="/services">Servizi</a></li>
             <li><a href="/work">Lavori</a></li>
             <li><a href="/about">Azienda</a></li>
-            <li><a href="/contact" class="btn secondary" aria-current="page">Contatti</a></li>
+            <li><a aria-current="page" class="btn secondary">Contatti</a></li>
           </ul>
         </nav>
       </div>
     </header>
+    <!-- /block -->
 
-    <main>
+    <main id="main">
       <section id="hero" aria-labelledby="hero-title">
         <div class="hero-container">
           <div class="hero-content">
@@ -79,28 +102,46 @@
             <h1 id="hero-title">Parliamo del tuo progetto</h1>
             <p class="lead">
               Hai bisogno di un software su misura, di una consulenza tecnica o vuoi esplorare una
-              collaborazione? Scrivici su WhatsApp o via email, oppure raccontaci il progetto con il
+              collaborazione? Chiamaci, scrivici su WhatsApp oppure raccontaci il progetto con il
               modulo.
             </p>
+            <div class="btn-container hero-actions">
+              <a href="/form" class="btn primary cta">Richiedi un audit gratuito</a>
+              <a href="/faq" class="link">Domande frequenti</a>
+            </div>
           </div>
         </div>
       </section>
 
       <section id="contact-methods" aria-labelledby="methods-title">
         <div class="section-inner section-closing">
-          <h2 id="methods-title">Scrivici direttamente</h2>
-          <a
-            href="__WHATSAPP_URL__"
-            class="btn secondary"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <i class="icon whatsapp" aria-hidden="true"></i>
-            <span
-              >Scrivici su WhatsApp<span class="sr-only"> (si apre in una nuova scheda)</span></span
-            >
-          </a>
-          <p>Oppure scrivi a __EMAIL__. Rispondiamo entro 24 ore lavorative.</p>
+          <h2 id="methods-title">Come contattarci</h2>
+          <!-- block: contact-methods -->
+          <ul class="link-list">
+            <li>
+              <a href="__PHONE_URL__" class="link-row">
+                <i class="icon telephone" aria-hidden="true"></i>
+                <span>Chiama __PHONE__</span>
+                <i class="icon arrow-up-right link-arrow" aria-hidden="true"></i>
+              </a>
+            </li>
+            <li>
+              <a href="__WHATSAPP_URL__" target="_blank" rel="noopener noreferrer" class="link-row">
+                <i class="icon whatsapp" aria-hidden="true"></i>
+                <span>WhatsApp</span>
+                <i class="icon arrow-up-right link-arrow" aria-hidden="true"></i>
+              </a>
+            </li>
+            <li>
+              <a href="/form" class="link-row">
+                <i class="icon send-fill" aria-hidden="true"></i>
+                <span>Modulo di contatto</span>
+                <i class="icon arrow-right link-arrow" aria-hidden="true"></i>
+              </a>
+            </li>
+          </ul>
+          <!-- /block -->
+          <p>Rispondiamo entro 24 ore lavorative.</p>
         </div>
       </section>
 
@@ -167,6 +208,7 @@
     </main>
 
     <!-- FOOTER -->
+    <!-- block: footer -->
     <footer id="site-footer" role="contentinfo">
       <div class="footer-top">
         <div class="footer-container">
@@ -177,6 +219,7 @@
               <span class="logo-industries">INDUSTRIES</span>
             </a>
             <p class="footer-desc">Immagina. Sviluppa. Pubblica.</p>
+            <p class="company-details">Operiamo in Italia.</p>
             <p class="company-details">P.IVA __VAT__</p>
           </div>
 
@@ -200,8 +243,23 @@
             <ul class="footer-links">
               <li><a href="/work">Lavori</a></li>
               <li><a href="/about">Azienda</a></li>
-              <li><a href="/contact">Contatti</a></li>
+              <li><a href="/business">Per le aziende</a></li>
+              <li><a href="/personal">Per privati e creator</a></li>
+              <li><a href="/faq">Domande frequenti</a></li>
               <li><a href="__STORE_URL__" rel="noopener noreferrer">Store</a></li>
+            </ul>
+          </div>
+
+          <!-- Contatti -->
+          <div class="footer-col">
+            <h2 class="footer-title">Contatti</h2>
+            <ul class="footer-links">
+              <li><a href="__PHONE_URL__">__PHONE__</a></li>
+              <li>
+                <a href="__WHATSAPP_URL__" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+              </li>
+              <li><a href="/form">Modulo di contatto</a></li>
+              <li><a aria-current="page">Tutti i contatti</a></li>
             </ul>
           </div>
 
@@ -221,12 +279,9 @@
               <li>
                 <a href="__FACEBOOK_URL__" target="_blank" rel="noopener noreferrer">Facebook</a>
               </li>
-              <li>
-                <a href="__WHATSAPP_URL__" target="_blank" rel="noopener noreferrer">WhatsApp</a>
-              </li>
             </ul>
             <div class="back-to-top-wrapper">
-              <a href="#top" aria-label="Torna all'inizio della pagina">
+              <a href="#top">
                 <i class="icon arrow-up" aria-hidden="true"></i>
                 <span>Torna su</span>
               </a>
@@ -240,8 +295,39 @@
         <div class="footer-container">
           <div class="legal-info">
             <p>&copy; 2026 Zeller Industries. Tutti i diritti riservati.</p>
-            <p class="company-details">P.IVA: __VAT__</p>
+            <p class="company-details">__LEGAL_NAME__</p>
+            <p class="company-details">P.IVA: __VAT__ · REA: __REA__</p>
+            <p class="company-details">Email: <a href="mailto:__EMAIL__">__EMAIL__</a></p>
           </div>
+          <details class="preferences" id="preferences" hidden>
+            <summary>Preferenze di visualizzazione</summary>
+            <div class="preferences-fields">
+              <label class="preferences-field">
+                <span>Tema</span>
+                <select name="theme">
+                  <option value="">Come il dispositivo</option>
+                  <option value="light">Chiaro</option>
+                  <option value="dark">Scuro</option>
+                </select>
+              </label>
+              <label class="preferences-field">
+                <span>Contrasto</span>
+                <select name="contrast">
+                  <option value="">Come il dispositivo</option>
+                  <option value="standard">Standard</option>
+                  <option value="more">Alto</option>
+                </select>
+              </label>
+              <label class="preferences-field">
+                <span>Animazioni</span>
+                <select name="motion">
+                  <option value="">Come il dispositivo</option>
+                  <option value="full">Attive</option>
+                  <option value="reduce">Ridotte</option>
+                </select>
+              </label>
+            </div>
+          </details>
           <nav class="legal-links" aria-label="Informazioni legali">
             <a href="/legal/privacy">Privacy</a>
             <a href="/legal/terms">Termini</a>
@@ -251,8 +337,10 @@
         </div>
       </div>
     </footer>
+    <!-- /block -->
 
     <!-- BOTTOM BAR FLOATING -->
+    <!-- block: bottom-bar -->
     <nav id="bottom-bar" aria-label="Navigazione rapida mobile">
       <div class="bottom-bar-container">
         <a href="/" class="btn">
@@ -265,11 +353,13 @@
           <span>Servizi</span>
         </a>
 
-        <a href="/contact" class="btn" aria-current="page">
+        <a aria-current="page" class="btn">
           <i class="icon envelope-fill" aria-hidden="true"></i>
           <span>Contatti</span>
         </a>
       </div>
     </nav>
+    <!-- /block -->
+    <script type="module" src="/nav.js"></script>
   </body>
 </html>

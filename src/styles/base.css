@@ -56,3 +56,9 @@ main {
 .text-dark {
   color: var(--color-surface) !important;
 }
+
+/* The current page is an anchor without href: it must not hover, press or take a tap. */
+a:not([href]) {
+  pointer-events: none;
+  cursor: default;
+}

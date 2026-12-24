@@ -2,10 +2,14 @@
 <html lang="it" data-lang="it">
   <head>
     <meta charset="UTF-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'inline-speculation-rules'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://yeawb5yjfmqiz5bd7m2ehwqfem0gtqcw.lambda-url.eu-south-1.on.aws; object-src 'none'; base-uri 'self'; form-action 'self'"
+    />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta http-equiv="content-language" content="it-IT" />
 
-    <title>Contattaci – Zeller Industries | Sviluppo Software e Consulenza IT</title>
+    <title>Richiedi un audit gratuito – Zeller Industries</title>
     <meta
       name="description"
       content="Compila il modulo di contatto per richiedere informazioni su sviluppo software, consulenza IT e ricerca e sviluppo con Zeller Industries."
@@ -22,7 +26,7 @@
 
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="Contattaci – Zeller Industries" />
+    <meta property="og:title" content="Richiedi un audit gratuito – Zeller Industries" />
     <meta
       property="og:description"
       content="Compila il modulo per richiedere informazioni su sviluppo software, consulenza IT e ricerca e sviluppo."
@@ -31,11 +35,26 @@
     <meta property="og:site_name" content="Zeller Industries" />
     <meta property="og:locale" content="it_IT" />
     <meta property="og:image" content="__SITE_URL__/assets/og-cover.webp" />
+    <meta name="twitter:card" content="summary_large_image" />
 
     <link rel="canonical" href="__SITE_URL__/form" />
     <link rel="icon" href="/favicon.ico" type="image/x-icon" />
 
     <!-- CSS -->
+    <link
+      rel="preload"
+      href="/fonts/roboto-latin-wght-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="/fonts/oxanium-latin-wght-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
     <link rel="stylesheet" href="/style.css" />
     <script type="speculationrules">
       {
@@ -45,8 +64,12 @@
   </head>
 
   <body>
+    <script src="/preferences.js"></script>
+    <a href="#main" class="skip-link">Vai al contenuto</a>
+    <!-- block: header -->
     <header id="site-header">
       <div id="header-container">
+        <!-- Logo Area -->
         <a href="/" id="brand" aria-label="Zeller Industries – torna alla home page">
           <img src="/assets/logo.webp" alt="" width="127" height="148" />
         </a>
@@ -69,19 +92,22 @@
         </nav>
       </div>
     </header>
+    <!-- /block -->
 
-    <main>
+    <main id="main">
       <section id="contact-form-section" aria-labelledby="form-title">
         <h1 id="form-title">Contattaci</h1>
         <p>
           Compila il modulo per raccontarci del tuo progetto. Ti risponderemo entro 24 ore
-          lavorative.
+          lavorative. <a href="/faq">Leggi le domande frequenti</a>. Preferisci parlare?
+          <a href="__PHONE_URL__">Chiamaci</a> o scrivici su
+          <a href="__WHATSAPP_URL__" target="_blank" rel="noopener noreferrer">WhatsApp</a>.
         </p>
 
         <noscript>
           <p class="input-error">
-            Il modulo richiede JavaScript per funzionare. Contattaci direttamente via
-            <a href="mailto:__EMAIL__">email</a> o
+            Il modulo richiede JavaScript per funzionare. Chiamaci al
+            <a href="__PHONE_URL__">__PHONE__</a> o scrivici su
             <a href="__WHATSAPP_URL__" target="_blank" rel="noopener noreferrer">WhatsApp</a>.
           </p>
         </noscript>
@@ -100,7 +126,14 @@
             <input type="text" id="name" name="name" required autocomplete="name" />
 
             <label for="email">Email</label>
-            <input type="email" id="email" name="email" required autocomplete="email" />
+            <input
+              type="email"
+              id="email"
+              name="email"
+              required
+              autocomplete="email"
+              spellcheck="false"
+            />
 
             <label for="subject">Oggetto</label>
             <select id="subject" name="subject" required>
@@ -121,36 +154,40 @@
             <div class="checkbox-row">
               <input type="checkbox" id="privacy" name="privacy" required />
               <label for="privacy">
-                Ho letto e accetto l'<a href="/legal/privacy">Informativa sulla Riservatezza</a>
+                Ho letto l'<a href="/legal/privacy">Informativa sulla Privacy</a>
               </label>
             </div>
           </fieldset>
 
-          <button type="submit" id="submit-btn" class="btn primary" aria-disabled="true">
-            Invia messaggio
-          </button>
+          <button type="submit" id="submit-btn" class="btn primary">Invia messaggio</button>
         </form>
 
         <div id="form-status" role="alert" aria-live="assertive"></div>
 
         <div id="form-success" hidden>
           <i class="icon shield-fill-check" aria-hidden="true"></i>
-          <h2>Messaggio inviato</h2>
-          <p>Grazie per averci contattato. Ti risponderemo entro 24 ore lavorative.</p>
+          <h2 tabindex="-1">Messaggio inviato</h2>
+          <p>
+            Grazie per averci contattato. Ti risponderemo entro 24 ore lavorative. Potrai inviare un
+            altro messaggio dopo 24 ore.
+          </p>
         </div>
       </section>
     </main>
 
     <!-- FOOTER -->
+    <!-- block: footer -->
     <footer id="site-footer" role="contentinfo">
       <div class="footer-top">
         <div class="footer-container">
+          <!-- Brand & Info -->
           <div class="footer-col footer-brand">
             <a href="/" class="footer-logo">
               <span class="logo-zeller">ZELLER</span>
               <span class="logo-industries">INDUSTRIES</span>
             </a>
             <p class="footer-desc">Immagina. Sviluppa. Pubblica.</p>
+            <p class="company-details">Operiamo in Italia.</p>
             <p class="company-details">P.IVA __VAT__</p>
           </div>
 
@@ -174,8 +211,23 @@
             <ul class="footer-links">
               <li><a href="/work">Lavori</a></li>
               <li><a href="/about">Azienda</a></li>
-              <li><a href="/contact">Contatti</a></li>
+              <li><a href="/business">Per le aziende</a></li>
+              <li><a href="/personal">Per privati e creator</a></li>
+              <li><a href="/faq">Domande frequenti</a></li>
               <li><a href="__STORE_URL__" rel="noopener noreferrer">Store</a></li>
+            </ul>
+          </div>
+
+          <!-- Contatti -->
+          <div class="footer-col">
+            <h2 class="footer-title">Contatti</h2>
+            <ul class="footer-links">
+              <li><a href="__PHONE_URL__">__PHONE__</a></li>
+              <li>
+                <a href="__WHATSAPP_URL__" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+              </li>
+              <li><a aria-current="page">Modulo di contatto</a></li>
+              <li><a href="/contact">Tutti i contatti</a></li>
             </ul>
           </div>
 
@@ -195,12 +247,9 @@
               <li>
                 <a href="__FACEBOOK_URL__" target="_blank" rel="noopener noreferrer">Facebook</a>
               </li>
-              <li>
-                <a href="__WHATSAPP_URL__" target="_blank" rel="noopener noreferrer">WhatsApp</a>
-              </li>
             </ul>
             <div class="back-to-top-wrapper">
-              <a href="#top" aria-label="Torna all'inizio della pagina">
+              <a href="#top">
                 <i class="icon arrow-up" aria-hidden="true"></i>
                 <span>Torna su</span>
               </a>
@@ -214,8 +263,39 @@
         <div class="footer-container">
           <div class="legal-info">
             <p>&copy; 2026 Zeller Industries. Tutti i diritti riservati.</p>
-            <p class="company-details">P.IVA: __VAT__</p>
+            <p class="company-details">__LEGAL_NAME__</p>
+            <p class="company-details">P.IVA: __VAT__ · REA: __REA__</p>
+            <p class="company-details">Email: <a href="mailto:__EMAIL__">__EMAIL__</a></p>
           </div>
+          <details class="preferences" id="preferences" hidden>
+            <summary>Preferenze di visualizzazione</summary>
+            <div class="preferences-fields">
+              <label class="preferences-field">
+                <span>Tema</span>
+                <select name="theme">
+                  <option value="">Come il dispositivo</option>
+                  <option value="light">Chiaro</option>
+                  <option value="dark">Scuro</option>
+                </select>
+              </label>
+              <label class="preferences-field">
+                <span>Contrasto</span>
+                <select name="contrast">
+                  <option value="">Come il dispositivo</option>
+                  <option value="standard">Standard</option>
+                  <option value="more">Alto</option>
+                </select>
+              </label>
+              <label class="preferences-field">
+                <span>Animazioni</span>
+                <select name="motion">
+                  <option value="">Come il dispositivo</option>
+                  <option value="full">Attive</option>
+                  <option value="reduce">Ridotte</option>
+                </select>
+              </label>
+            </div>
+          </details>
           <nav class="legal-links" aria-label="Informazioni legali">
             <a href="/legal/privacy">Privacy</a>
             <a href="/legal/terms">Termini</a>
@@ -225,10 +305,9 @@
         </div>
       </div>
     </footer>
+    <!-- /block -->
 
-    <script type="module">
-      import { initForm } from '/form.js';
-      initForm();
-    </script>
+    <script type="module" src="/form-init.js"></script>
+    <script type="module" src="/nav.js"></script>
   </body>
 </html>

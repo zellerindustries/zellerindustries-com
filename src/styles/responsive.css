@@ -117,7 +117,7 @@
 
 @media (min-width: 1024px) {
   .footer-top .footer-container {
-    grid-template-columns: 1.5fr 1fr 1fr 1fr;
+    grid-template-columns: 1.5fr repeat(4, minmax(0, 1fr));
   }
 }
 
@@ -143,5 +143,22 @@
 @media (max-width: 767.98px) {
   body:has(#bottom-bar) {
     padding-bottom: calc(6.5rem + var(--shadow-offset) + env(safe-area-inset-bottom));
+  }
+}
+
+/* --------------------------------------------------------------------------
+   SHORT SCREENS (phones held sideways)
+   -------------------------------------------------------------------------- */
+
+/* A sticky header plus the bottom bar would cover 40% of the screen: the
+   header scrolls away and the bar cells turn into one low row. */
+@media (max-height: 500px) {
+  #site-header {
+    position: relative;
+  }
+
+  .bottom-bar-container .btn {
+    flex-direction: row;
+    min-height: 44px;
   }
 }

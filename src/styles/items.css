@@ -117,3 +117,33 @@
     text-decoration-color: var(--clr-primary-text);
   }
 }
+
+/* The five process steps sit in one row once there is room, instead of 3 + 2. */
+@media (min-width: 1100px) {
+  ol.item-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+
+/* One featured project: full width, screenshot beside its text. */
+.item-grid.feature {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@media (min-width: 768px) {
+  .item-grid.feature > .item {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    column-gap: var(--spacing-md);
+    align-content: center;
+  }
+
+  .item-grid.feature img {
+    grid-row: span 2;
+    margin: 0;
+  }
+
+  .item-grid.feature h3 {
+    align-self: end;
+  }
+}

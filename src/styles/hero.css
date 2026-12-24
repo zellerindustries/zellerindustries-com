@@ -114,3 +114,22 @@
   font-weight: var(--font-weight-medium);
   color: var(--color-text);
 }
+
+/* Small phones: tighten the hero so the main action shows above the bottom bar. */
+@media (max-width: 400px) {
+  #hero {
+    padding-block: var(--spacing-sm);
+  }
+
+  .hero-content {
+    gap: var(--spacing-xs);
+  }
+
+  .hero-content h1 {
+    margin-bottom: 0;
+  }
+
+  .hero-content .lead {
+    font-size: 1rem;
+  }
+}

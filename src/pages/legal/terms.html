@@ -2,6 +2,10 @@
 <html lang="it">
   <head>
     <meta charset="UTF-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'inline-speculation-rules'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'"
+    />
     <!-- Ensures proper responsive scaling on all mobile devices -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
@@ -25,6 +29,20 @@
     <!-- External Asset Integration Links -->
     <link rel="icon" href="/favicon.ico" type="image/x-icon" />
 
+    <link
+      rel="preload"
+      href="/fonts/roboto-latin-wght-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="/fonts/oxanium-latin-wght-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
     <link rel="stylesheet" href="/style.css" />
     <link rel="stylesheet" href="legal.css" />
     <script type="speculationrules">
@@ -34,8 +52,11 @@
     </script>
   </head>
   <body>
+    <script src="/preferences.js"></script>
+    <!-- block: header -->
     <header id="site-header">
       <div id="header-container">
+        <!-- Logo Area -->
         <a href="/" id="brand" aria-label="Zeller Industries – torna alla home page">
           <img src="/assets/logo.webp" alt="" width="127" height="148" />
         </a>
@@ -58,6 +79,7 @@
         </nav>
       </div>
     </header>
+    <!-- /block -->
     <!-- Document Wrapper Container -->
     <main id="legal-document">
       <article aria-labelledby="policy-title">
@@ -65,7 +87,7 @@
           <h1 id="policy-title">Termini e Condizioni d'Uso</h1>
           <p>
             Ultimo aggiornamento:
-            <time datetime="2026-07-10">10 Luglio 2026</time>
+            <time datetime="2026-12-24">24 Dicembre 2026</time>
           </p>
         </header>
 
@@ -83,13 +105,11 @@
             <h2 id="sec-informazioni">Informazioni Legali</h2>
             <p>Il Sito è gestito e mantenuto da:</p>
             <ul>
-              <li><strong>Ragione Sociale/Nome Cognome:</strong> Zeller Industries</li>
+              <li><strong>Ragione Sociale/Nome Cognome:</strong> __LEGAL_NAME__</li>
               <li><strong>Sede Legale:</strong> Italia</li>
-              <li><strong>P.IVA / C.F.:</strong> __VAT__</li>
-              <li>
-                <strong>Email di contatto:</strong>
-                <a href="mailto:__EMAIL__">__EMAIL__</a>
-              </li>
+              <li><strong>P.IVA:</strong> __VAT__</li>
+              <li><strong>Numero REA:</strong> __REA__</li>
+              <li><strong>Email di contatto:</strong> indicata nel piè di pagina</li>
             </ul>
           </section>
 
@@ -179,15 +199,18 @@
         </div>
       </article>
     </main>
+    <!-- block: footer -->
     <footer id="site-footer" role="contentinfo">
       <div class="footer-top">
         <div class="footer-container">
+          <!-- Brand & Info -->
           <div class="footer-col footer-brand">
             <a href="/" class="footer-logo">
               <span class="logo-zeller">ZELLER</span>
               <span class="logo-industries">INDUSTRIES</span>
             </a>
             <p class="footer-desc">Immagina. Sviluppa. Pubblica.</p>
+            <p class="company-details">Operiamo in Italia.</p>
             <p class="company-details">P.IVA __VAT__</p>
           </div>
 
@@ -211,8 +234,23 @@
             <ul class="footer-links">
               <li><a href="/work">Lavori</a></li>
               <li><a href="/about">Azienda</a></li>
-              <li><a href="/contact">Contatti</a></li>
+              <li><a href="/business">Per le aziende</a></li>
+              <li><a href="/personal">Per privati e creator</a></li>
+              <li><a href="/faq">Domande frequenti</a></li>
               <li><a href="__STORE_URL__" rel="noopener noreferrer">Store</a></li>
+            </ul>
+          </div>
+
+          <!-- Contatti -->
+          <div class="footer-col">
+            <h2 class="footer-title">Contatti</h2>
+            <ul class="footer-links">
+              <li><a href="__PHONE_URL__">__PHONE__</a></li>
+              <li>
+                <a href="__WHATSAPP_URL__" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+              </li>
+              <li><a href="/form">Modulo di contatto</a></li>
+              <li><a href="/contact">Tutti i contatti</a></li>
             </ul>
           </div>
 
@@ -232,12 +270,9 @@
               <li>
                 <a href="__FACEBOOK_URL__" target="_blank" rel="noopener noreferrer">Facebook</a>
               </li>
-              <li>
-                <a href="__WHATSAPP_URL__" target="_blank" rel="noopener noreferrer">WhatsApp</a>
-              </li>
             </ul>
             <div class="back-to-top-wrapper">
-              <a href="#top" aria-label="Torna all'inizio della pagina">
+              <a href="#top">
                 <i class="icon arrow-up" aria-hidden="true"></i>
                 <span>Torna su</span>
               </a>
@@ -251,16 +286,49 @@
         <div class="footer-container">
           <div class="legal-info">
             <p>&copy; 2026 Zeller Industries. Tutti i diritti riservati.</p>
-            <p class="company-details">P.IVA: __VAT__</p>
+            <p class="company-details">__LEGAL_NAME__</p>
+            <p class="company-details">P.IVA: __VAT__ · REA: __REA__</p>
+            <p class="company-details">Email: <a href="mailto:__EMAIL__">__EMAIL__</a></p>
           </div>
+          <details class="preferences" id="preferences" hidden>
+            <summary>Preferenze di visualizzazione</summary>
+            <div class="preferences-fields">
+              <label class="preferences-field">
+                <span>Tema</span>
+                <select name="theme">
+                  <option value="">Come il dispositivo</option>
+                  <option value="light">Chiaro</option>
+                  <option value="dark">Scuro</option>
+                </select>
+              </label>
+              <label class="preferences-field">
+                <span>Contrasto</span>
+                <select name="contrast">
+                  <option value="">Come il dispositivo</option>
+                  <option value="standard">Standard</option>
+                  <option value="more">Alto</option>
+                </select>
+              </label>
+              <label class="preferences-field">
+                <span>Animazioni</span>
+                <select name="motion">
+                  <option value="">Come il dispositivo</option>
+                  <option value="full">Attive</option>
+                  <option value="reduce">Ridotte</option>
+                </select>
+              </label>
+            </div>
+          </details>
           <nav class="legal-links" aria-label="Informazioni legali">
             <a href="/legal/privacy">Privacy</a>
-            <a href="/legal/terms">Termini</a>
+            <a aria-current="page">Termini</a>
             <a href="/legal/cookie">Cookie</a>
             <a href="/referral">Referral</a>
           </nav>
         </div>
       </div>
     </footer>
+    <!-- /block -->
+    <script type="module" src="/nav.js"></script>
   </body>
 </html>

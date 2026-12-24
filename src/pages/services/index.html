@@ -2,10 +2,14 @@
 <html lang="it" data-lang="it">
   <head>
     <meta charset="UTF-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'inline-speculation-rules'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'"
+    />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta http-equiv="content-language" content="it-IT" />
 
-    <title>Servizi – Zeller Industries</title>
+    <title>Servizi IT e sviluppo software – Zeller Industries</title>
     <meta
       name="description"
       content="Sette aree di lavoro, un unico interlocutore: sviluppo software, consulenza IT, manutenzione, ricerca e sviluppo, formazione, automazione e supporto ai creator."
@@ -21,7 +25,7 @@
     <meta name="theme-color" content="#cc6600" />
 
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="Servizi – Zeller Industries" />
+    <meta property="og:title" content="Servizi IT e sviluppo software – Zeller Industries" />
     <meta
       property="og:description"
       content="Dalla strategia al software in produzione: sette aree di lavoro, un unico interlocutore."
@@ -30,10 +34,25 @@
     <meta property="og:site_name" content="Zeller Industries" />
     <meta property="og:locale" content="it_IT" />
     <meta property="og:image" content="__SITE_URL__/assets/og-cover.webp" />
+    <meta name="twitter:card" content="summary_large_image" />
 
     <link rel="canonical" href="__SITE_URL__/services" />
     <link rel="icon" href="/favicon.ico" type="image/x-icon" />
 
+    <link
+      rel="preload"
+      href="/fonts/roboto-latin-wght-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="/fonts/oxanium-latin-wght-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
     <link rel="stylesheet" href="/style.css" />
     <script type="speculationrules">
       {
@@ -43,6 +62,9 @@
   </head>
 
   <body>
+    <script src="/preferences.js"></script>
+    <a href="#main" class="skip-link">Vai al contenuto</a>
+    <!-- block: header -->
     <header id="site-header">
       <div id="header-container">
         <!-- Logo Area -->
@@ -60,7 +82,7 @@
         <!-- Navigation Links -->
         <nav id="main-nav" aria-label="Navigazione principale">
           <ul class="reset">
-            <li><a href="/services" aria-current="page">Servizi</a></li>
+            <li><a aria-current="page">Servizi</a></li>
             <li><a href="/work">Lavori</a></li>
             <li><a href="/about">Azienda</a></li>
             <li><a href="/contact" class="btn secondary">Contatti</a></li>
@@ -68,8 +90,9 @@
         </nav>
       </div>
     </header>
+    <!-- /block -->
 
-    <main>
+    <main id="main">
       <section id="hero" aria-labelledby="hero-title">
         <div class="hero-container">
           <div class="hero-content">
@@ -90,8 +113,8 @@
               <i class="icon laptop item-icon" aria-hidden="true"></i>
               <h2><a href="/services/software-development">Sviluppo software</a></h2>
               <p class="item-text">
-                Progettiamo software su misura per il modo in cui lavora davvero la tua azienda,
-                senza adattarti a un prodotto standard.
+                Progettiamo software su misura per il modo in cui lavori davvero, senza adattarti a
+                un prodotto standard.
               </p>
               <a class="link" href="/services/software-development"
                 >Dettagli del servizio<span class="sr-only">: Sviluppo software</span></a
@@ -100,8 +123,8 @@
             <div class="service-include">
               <p class="eyebrow">Cosa include</p>
               <ul class="service-list" aria-label="Cosa include: Sviluppo software">
-                <li>Web application scalabili e performanti</li>
-                <li>App mobile native e cross-platform</li>
+                <li>Applicazioni web</li>
+                <li>App per iPhone e Android</li>
                 <li>Sistemi gestionali e integrazioni</li>
                 <li>Automazioni per ridurre tempi, costi ed errori</li>
               </ul>
@@ -146,8 +169,8 @@
               <ul class="service-list" aria-label="Cosa include: Manutenzione e assistenza">
                 <li>Monitoraggio continuo</li>
                 <li>Aggiornamenti e patch di sicurezza</li>
-                <li>Ottimizzazione delle performance</li>
-                <li>Backup e disaster recovery</li>
+                <li>Siti e programmi più veloci</li>
+                <li>Backup e ripristino dopo un guasto</li>
               </ul>
             </div>
           </article>
@@ -240,6 +263,23 @@
         </div>
       </section>
 
+      <section id="audience-section" aria-labelledby="audience-title">
+        <div class="section-inner">
+          <div class="section-head">
+            <h2 id="audience-title">Per chi lavoriamo</h2>
+          </div>
+          <ul class="reset item-grid">
+            <li class="item">
+              <h3><a href="/business">Aziende e studi</a></h3>
+              <p class="item-text">PMI, studi professionali, agenzie e startup.</p>
+            </li>
+            <li class="item">
+              <h3><a href="/personal">Privati e creator</a></h3>
+              <p class="item-text">Privati, liberi professionisti e chi produce contenuti.</p>
+            </li>
+          </ul>
+        </div>
+      </section>
       <section id="process-section" aria-labelledby="process-title">
         <div class="section-inner">
           <div class="section-head">
@@ -287,6 +327,7 @@
     </main>
 
     <!-- FOOTER -->
+    <!-- block: footer -->
     <footer id="site-footer" role="contentinfo">
       <div class="footer-top">
         <div class="footer-container">
@@ -297,6 +338,7 @@
               <span class="logo-industries">INDUSTRIES</span>
             </a>
             <p class="footer-desc">Immagina. Sviluppa. Pubblica.</p>
+            <p class="company-details">Operiamo in Italia.</p>
             <p class="company-details">P.IVA __VAT__</p>
           </div>
 
@@ -320,8 +362,23 @@
             <ul class="footer-links">
               <li><a href="/work">Lavori</a></li>
               <li><a href="/about">Azienda</a></li>
-              <li><a href="/contact">Contatti</a></li>
+              <li><a href="/business">Per le aziende</a></li>
+              <li><a href="/personal">Per privati e creator</a></li>
+              <li><a href="/faq">Domande frequenti</a></li>
               <li><a href="__STORE_URL__" rel="noopener noreferrer">Store</a></li>
+            </ul>
+          </div>
+
+          <!-- Contatti -->
+          <div class="footer-col">
+            <h2 class="footer-title">Contatti</h2>
+            <ul class="footer-links">
+              <li><a href="__PHONE_URL__">__PHONE__</a></li>
+              <li>
+                <a href="__WHATSAPP_URL__" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+              </li>
+              <li><a href="/form">Modulo di contatto</a></li>
+              <li><a href="/contact">Tutti i contatti</a></li>
             </ul>
           </div>
 
@@ -341,12 +398,9 @@
               <li>
                 <a href="__FACEBOOK_URL__" target="_blank" rel="noopener noreferrer">Facebook</a>
               </li>
-              <li>
-                <a href="__WHATSAPP_URL__" target="_blank" rel="noopener noreferrer">WhatsApp</a>
-              </li>
             </ul>
             <div class="back-to-top-wrapper">
-              <a href="#top" aria-label="Torna all'inizio della pagina">
+              <a href="#top">
                 <i class="icon arrow-up" aria-hidden="true"></i>
                 <span>Torna su</span>
               </a>
@@ -360,8 +414,39 @@
         <div class="footer-container">
           <div class="legal-info">
             <p>&copy; 2026 Zeller Industries. Tutti i diritti riservati.</p>
-            <p class="company-details">P.IVA: __VAT__</p>
+            <p class="company-details">__LEGAL_NAME__</p>
+            <p class="company-details">P.IVA: __VAT__ · REA: __REA__</p>
+            <p class="company-details">Email: <a href="mailto:__EMAIL__">__EMAIL__</a></p>
           </div>
+          <details class="preferences" id="preferences" hidden>
+            <summary>Preferenze di visualizzazione</summary>
+            <div class="preferences-fields">
+              <label class="preferences-field">
+                <span>Tema</span>
+                <select name="theme">
+                  <option value="">Come il dispositivo</option>
+                  <option value="light">Chiaro</option>
+                  <option value="dark">Scuro</option>
+                </select>
+              </label>
+              <label class="preferences-field">
+                <span>Contrasto</span>
+                <select name="contrast">
+                  <option value="">Come il dispositivo</option>
+                  <option value="standard">Standard</option>
+                  <option value="more">Alto</option>
+                </select>
+              </label>
+              <label class="preferences-field">
+                <span>Animazioni</span>
+                <select name="motion">
+                  <option value="">Come il dispositivo</option>
+                  <option value="full">Attive</option>
+                  <option value="reduce">Ridotte</option>
+                </select>
+              </label>
+            </div>
+          </details>
           <nav class="legal-links" aria-label="Informazioni legali">
             <a href="/legal/privacy">Privacy</a>
             <a href="/legal/terms">Termini</a>
@@ -371,8 +456,10 @@
         </div>
       </div>
     </footer>
+    <!-- /block -->
 
     <!-- BOTTOM BAR FLOATING -->
+    <!-- block: bottom-bar -->
     <nav id="bottom-bar" aria-label="Navigazione rapida mobile">
       <div class="bottom-bar-container">
         <a href="/" class="btn">
@@ -380,7 +467,7 @@
           <span>Home</span>
         </a>
 
-        <a href="/services" class="btn" aria-current="page">
+        <a aria-current="page" class="btn">
           <i class="icon tools" aria-hidden="true"></i>
           <span>Servizi</span>
         </a>
@@ -391,5 +478,7 @@
         </a>
       </div>
     </nav>
+    <!-- /block -->
+    <script type="module" src="/nav.js"></script>
   </body>
 </html>

@@ -76,3 +76,15 @@
   border-top: var(--rule-thin);
   background: none;
 }
+
+/* Narrow phones: shrink logo and name so the brand never breaks mid-word. */
+@media (max-width: 400px) {
+  .bio-logo {
+    width: 3.5rem;
+  }
+
+  .bio-title {
+    font-size: 1.25rem;
+    overflow-wrap: normal;
+  }
+}

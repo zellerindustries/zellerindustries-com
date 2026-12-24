@@ -2,6 +2,10 @@
 <html lang="it" data-lang="it">
   <head>
     <meta charset="UTF-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'inline-speculation-rules'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'"
+    />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta http-equiv="content-language" content="it-IT" />
 
@@ -55,6 +59,20 @@
     <link rel="icon" href="/favicon.ico" type="image/x-icon" />
 
     <!-- CSS -->
+    <link
+      rel="preload"
+      href="/fonts/roboto-latin-wght-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="/fonts/oxanium-latin-wght-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
     <link rel="stylesheet" href="/style.css" />
     <link rel="stylesheet" href="/linkinbio/linkinbio.css" />
 
@@ -71,8 +89,8 @@
               "@type": "ImageObject",
               "@id": "__SITE_URL__/#logo",
               "url": "__SITE_URL__/assets/logo.webp",
-              "width": 512,
-              "height": 512
+              "width": 127,
+              "height": 148
             },
             "description": "Zeller Industries offre sviluppo software su misura, consulenza IT e attività di ricerca e sviluppo. Soluzioni web, mobile, automazione e sistemi digitali.",
             "sameAs": [
@@ -84,7 +102,6 @@
             "contactPoint": {
               "@type": "ContactPoint",
               "contactType": "customer support",
-              "email": "__EMAIL__",
               "availableLanguage": ["it"]
             }
           },
@@ -127,6 +144,8 @@
   </head>
 
   <body class="bio">
+    <script src="/preferences.js"></script>
+    <a href="#main" class="skip-link">Vai al contenuto</a>
     <!-- BRAND -->
     <header class="bio-brand">
       <img src="/assets/logo.webp" alt="" class="bio-logo" width="72" height="72" />
@@ -137,7 +156,7 @@
       </h1>
     </header>
 
-    <main class="bio-main">
+    <main id="main" class="bio-main">
       <!-- CONTACT: first, it is the one action that matters -->
       <section class="bio-group" aria-labelledby="contact-title">
         <h2 id="contact-title" class="bio-label">Contatti</h2>
@@ -148,6 +167,13 @@
                 <i class="icon send-fill" aria-hidden="true"></i>
                 <span>Modulo di contatto</span>
                 <i class="icon arrow-right link-arrow" aria-hidden="true"></i>
+              </a>
+            </li>
+            <li>
+              <a href="__PHONE_URL__" class="link-row">
+                <i class="icon telephone" aria-hidden="true"></i>
+                <span>Chiama</span>
+                <i class="icon arrow-up-right link-arrow" aria-hidden="true"></i>
               </a>
             </li>
             <li>
@@ -217,6 +243,12 @@
     </nav>
     -->
       <p>&copy; 2026 Zeller Industries<br />Tutti i diritti riservati.</p>
+      <p>__LEGAL_NAME__<br />P.IVA __VAT__ · REA __REA__</p>
+      <nav class="legal-links" aria-label="Informazioni legali">
+        <a href="/legal/privacy">Privacy</a>
+        <a href="/legal/cookie">Cookie</a>
+      </nav>
+      <p>Email: <a href="mailto:__EMAIL__">__EMAIL__</a></p>
     </footer>
   </body>
 </html>

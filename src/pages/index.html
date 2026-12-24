@@ -2,13 +2,17 @@
 <html lang="it" data-lang="it">
   <head>
     <meta charset="UTF-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'inline-speculation-rules'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'"
+    />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta http-equiv="content-language" content="it-IT" />
 
-    <title>Zeller Industries – Software riutilizzabile e consulenza su misura</title>
+    <title>Sviluppo software e consulenza IT in Italia – Zeller Industries</title>
     <meta
       name="description"
-      content="Software riutilizzabile adattato al tuo caso e sviluppo su misura: sviluppo software, consulenza IT, manutenzione, formazione e automazione. Primo audit gratuito."
+      content="Sviluppo software, consulenza IT, manutenzione, formazione e automazione per aziende e privati in Italia. Primo colloquio e audit gratuiti."
     />
     <meta
       name="robots"
@@ -27,11 +31,11 @@
     <meta property="og:type" content="website" />
     <meta
       property="og:title"
-      content="Zeller Industries – Software riutilizzabile e consulenza su misura"
+      content="Sviluppo software e consulenza IT in Italia – Zeller Industries"
     />
     <meta
       property="og:description"
-      content="Software riutilizzabile adattato al tuo caso e sviluppo su misura: sviluppo software, consulenza IT, manutenzione, formazione e automazione. Primo audit gratuito."
+      content="Sviluppo software, consulenza IT, manutenzione, formazione e automazione per aziende e privati in Italia. Primo colloquio e audit gratuiti."
     />
     <meta property="og:url" content="__SITE_URL__/" />
     <meta property="og:site_name" content="Zeller Industries" />
@@ -45,11 +49,11 @@
     <meta name="twitter:card" content="summary_large_image" />
     <meta
       name="twitter:title"
-      content="Zeller Industries – Software riutilizzabile e consulenza su misura"
+      content="Sviluppo software e consulenza IT in Italia – Zeller Industries"
     />
     <meta
       name="twitter:description"
-      content="Software riutilizzabile adattato al tuo caso e sviluppo su misura: sviluppo software, consulenza IT, manutenzione, formazione e automazione. Primo audit gratuito."
+      content="Sviluppo software, consulenza IT, manutenzione, formazione e automazione per aziende e privati in Italia. Primo colloquio e audit gratuiti."
     />
     <meta name="twitter:image" content="__SITE_URL__/assets/og-cover.webp" />
 
@@ -60,6 +64,20 @@
     <link rel="icon" href="/favicon.ico" type="image/x-icon" />
 
     <!-- CSS -->
+    <link
+      rel="preload"
+      href="/fonts/roboto-latin-wght-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="/fonts/oxanium-latin-wght-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
     <link rel="stylesheet" href="/style.css" />
 
     <script type="application/ld+json">
@@ -75,20 +93,23 @@
               "@type": "ImageObject",
               "@id": "__SITE_URL__/#logo",
               "url": "__SITE_URL__/assets/logo.webp",
-              "width": 512,
-              "height": 512
+              "width": 127,
+              "height": 148
             },
-            "description": "Software riutilizzabile adattato al tuo caso e sviluppo su misura: sviluppo software, consulenza IT, manutenzione, formazione e automazione.",
+            "description": "Sviluppo software, consulenza IT, manutenzione, formazione e automazione per aziende e privati in Italia. Primo colloquio e audit gratuiti.",
+            "vatID": "__VAT__",
+            "areaServed": "IT",
             "sameAs": [
               "__LINKEDIN_URL__",
               "__GITHUB_URL__",
               "__INSTAGRAM_URL__",
               "__FACEBOOK_URL__"
             ],
+            "hasOfferCatalog": { "@id": "__SITE_URL__/#services" },
             "contactPoint": {
               "@type": "ContactPoint",
               "contactType": "customer support",
-              "email": "__EMAIL__",
+              "telephone": "+393513878958",
               "availableLanguage": ["it"]
             }
           },
@@ -106,20 +127,17 @@
             "@type": "WebPage",
             "@id": "__SITE_URL__/#homepage",
             "url": "__SITE_URL__/",
-            "name": "Zeller Industries – Software riutilizzabile e consulenza su misura",
+            "name": "Sviluppo software e consulenza IT in Italia – Zeller Industries",
             "isPartOf": {
               "@id": "__SITE_URL__/#website"
             },
             "about": {
               "@id": "__SITE_URL__/#organization"
             },
-            "hasPart": {
-              "@id": "__SITE_URL__/#services"
-            },
             "publisher": {
               "@id": "__SITE_URL__/#organization"
             },
-            "description": "Software riutilizzabile adattato al tuo caso e sviluppo su misura: sviluppo software, consulenza IT, manutenzione, formazione e automazione.",
+            "description": "Sviluppo software, consulenza IT, manutenzione, formazione e automazione per aziende e privati in Italia. Primo colloquio e audit gratuiti.",
             "inLanguage": "it-IT"
           },
           {
@@ -135,7 +153,7 @@
                 "@id": "__SITE_URL__/#software-development",
                 "url": "__SITE_URL__/services/software-development",
                 "name": "Sviluppo software",
-                "description": "Web application, app mobile, gestionali e automazioni pensate per come lavora davvero la tua azienda.",
+                "description": "Applicazioni web, app, gestionali e automazioni pensate per come lavori davvero.",
                 "itemOffered": {
                   "@type": "Service",
                   "serviceType": "Software Development",
@@ -241,10 +259,13 @@
   </head>
 
   <body>
+    <script src="/preferences.js"></script>
+    <a href="#main" class="skip-link">Vai al contenuto</a>
+    <!-- block: header -->
     <header id="site-header">
       <div id="header-container">
         <!-- Logo Area -->
-        <a href="/" id="brand" aria-label="Zeller Industries – torna alla home page">
+        <a aria-current="page" id="brand">
           <img src="/assets/logo.webp" alt="" width="127" height="148" />
         </a>
 
@@ -266,13 +287,14 @@
         </nav>
       </div>
     </header>
+    <!-- /block -->
 
-    <main>
+    <main id="main">
       <!-- HERO -->
       <section id="hero" aria-labelledby="hero-title">
         <div class="hero-container">
           <div class="hero-content">
-            <p class="eyebrow">Software riutilizzabile e consulenza su misura</p>
+            <p class="eyebrow">Software e consulenza IT per aziende e privati</p>
             <h1 id="hero-title">Soluzioni digitali su misura, spiegate in modo chiaro.</h1>
             <p class="lead">
               Costruiamo software riutilizzabile e lo adattiamo a te. Se la base basta, la messa
@@ -286,6 +308,10 @@
 
             <p class="hero-caption">
               Primo colloquio e audit gratuiti. Risposta entro 24 ore lavorative.
+            </p>
+            <p class="hero-caption">
+              Scopri cosa facciamo <a href="/business">per le aziende</a> e
+              <a href="/personal">per privati e creator</a>.
             </p>
           </div>
 
@@ -342,8 +368,7 @@
                 <a href="/services/software-development">Sviluppo software</a>
               </h3>
               <p class="item-text">
-                Web application, app mobile, gestionali e automazioni pensate per come lavora
-                davvero la tua azienda.
+                Applicazioni web, app, gestionali e automazioni pensate per come lavori davvero.
               </p>
             </li>
             <li class="item">
@@ -394,10 +419,34 @@
                 Infrastruttura e strumenti su misura, per dedicare il tempo ai contenuti.
               </p>
             </li>
+            <li class="item">
+              <i class="icon envelope-fill item-icon" aria-hidden="true"></i>
+              <h3><a href="/form">Altro in mente?</a></h3>
+              <p class="item-text">
+                Raccontaci cosa ti serve: il primo colloquio e l’audit sono gratuiti.
+              </p>
+            </li>
           </ul>
         </div>
       </section>
 
+      <section id="audience-section" aria-labelledby="audience-title">
+        <div class="section-inner">
+          <div class="section-head">
+            <h2 id="audience-title">Per chi lavoriamo</h2>
+          </div>
+          <ul class="reset item-grid">
+            <li class="item">
+              <h3><a href="/business">Aziende e studi</a></h3>
+              <p class="item-text">PMI, studi professionali, agenzie e startup.</p>
+            </li>
+            <li class="item">
+              <h3><a href="/personal">Privati e creator</a></h3>
+              <p class="item-text">Privati, liberi professionisti e chi produce contenuti.</p>
+            </li>
+          </ul>
+        </div>
+      </section>
       <!-- REUSABLE BASES -->
       <section id="bases-section" aria-labelledby="bases-title">
         <div class="section-inner">
@@ -437,22 +486,23 @@
             entro 24 ore lavorative.
           </p>
           <a href="/form" class="btn primary cta">Richiedi un audit gratuito</a>
-          <p class="closing-note">Oppure scrivici a __EMAIL__</p>
         </div>
       </section>
     </main>
 
     <!-- FOOTER -->
+    <!-- block: footer -->
     <footer id="site-footer" role="contentinfo">
       <div class="footer-top">
         <div class="footer-container">
           <!-- Brand & Info -->
           <div class="footer-col footer-brand">
-            <a href="/" class="footer-logo">
+            <a aria-current="page" class="footer-logo">
               <span class="logo-zeller">ZELLER</span>
               <span class="logo-industries">INDUSTRIES</span>
             </a>
             <p class="footer-desc">Immagina. Sviluppa. Pubblica.</p>
+            <p class="company-details">Operiamo in Italia.</p>
             <p class="company-details">P.IVA __VAT__</p>
           </div>
 
@@ -460,16 +510,10 @@
           <div class="footer-col">
             <h2 class="footer-title">Servizi</h2>
             <ul class="footer-links">
-              <li>
-                <a href="/services/software-development">Sviluppo software</a>
-              </li>
+              <li><a href="/services/software-development">Sviluppo software</a></li>
               <li><a href="/services/consulting">Consulenza IT</a></li>
-              <li>
-                <a href="/services/maintenance-and-support">Manutenzione e assistenza</a>
-              </li>
-              <li>
-                <a href="/services/research-and-development">Ricerca e sviluppo</a>
-              </li>
+              <li><a href="/services/maintenance-and-support">Manutenzione e assistenza</a></li>
+              <li><a href="/services/research-and-development">Ricerca e sviluppo</a></li>
               <li><a href="/services/training">Formazione</a></li>
               <li><a href="/services/automation">Automazione</a></li>
               <li><a href="/services/creator-support">Supporto ai creator</a></li>
@@ -482,10 +526,23 @@
             <ul class="footer-links">
               <li><a href="/work">Lavori</a></li>
               <li><a href="/about">Azienda</a></li>
-              <li><a href="/contact">Contatti</a></li>
+              <li><a href="/business">Per le aziende</a></li>
+              <li><a href="/personal">Per privati e creator</a></li>
+              <li><a href="/faq">Domande frequenti</a></li>
+              <li><a href="__STORE_URL__" rel="noopener noreferrer">Store</a></li>
+            </ul>
+          </div>
+
+          <!-- Contatti -->
+          <div class="footer-col">
+            <h2 class="footer-title">Contatti</h2>
+            <ul class="footer-links">
+              <li><a href="__PHONE_URL__">__PHONE__</a></li>
               <li>
-                <a href="__STORE_URL__" rel="noopener noreferrer">Store</a>
+                <a href="__WHATSAPP_URL__" target="_blank" rel="noopener noreferrer">WhatsApp</a>
               </li>
+              <li><a href="/form">Modulo di contatto</a></li>
+              <li><a href="/contact">Tutti i contatti</a></li>
             </ul>
           </div>
 
@@ -505,12 +562,9 @@
               <li>
                 <a href="__FACEBOOK_URL__" target="_blank" rel="noopener noreferrer">Facebook</a>
               </li>
-              <li>
-                <a href="__WHATSAPP_URL__" target="_blank" rel="noopener noreferrer">WhatsApp</a>
-              </li>
             </ul>
             <div class="back-to-top-wrapper">
-              <a href="#top" aria-label="Torna all'inizio della pagina">
+              <a href="#top">
                 <i class="icon arrow-up" aria-hidden="true"></i>
                 <span>Torna su</span>
               </a>
@@ -524,8 +578,39 @@
         <div class="footer-container">
           <div class="legal-info">
             <p>&copy; 2026 Zeller Industries. Tutti i diritti riservati.</p>
-            <p class="company-details">P.IVA: __VAT__</p>
+            <p class="company-details">__LEGAL_NAME__</p>
+            <p class="company-details">P.IVA: __VAT__ · REA: __REA__</p>
+            <p class="company-details">Email: <a href="mailto:__EMAIL__">__EMAIL__</a></p>
           </div>
+          <details class="preferences" id="preferences" hidden>
+            <summary>Preferenze di visualizzazione</summary>
+            <div class="preferences-fields">
+              <label class="preferences-field">
+                <span>Tema</span>
+                <select name="theme">
+                  <option value="">Come il dispositivo</option>
+                  <option value="light">Chiaro</option>
+                  <option value="dark">Scuro</option>
+                </select>
+              </label>
+              <label class="preferences-field">
+                <span>Contrasto</span>
+                <select name="contrast">
+                  <option value="">Come il dispositivo</option>
+                  <option value="standard">Standard</option>
+                  <option value="more">Alto</option>
+                </select>
+              </label>
+              <label class="preferences-field">
+                <span>Animazioni</span>
+                <select name="motion">
+                  <option value="">Come il dispositivo</option>
+                  <option value="full">Attive</option>
+                  <option value="reduce">Ridotte</option>
+                </select>
+              </label>
+            </div>
+          </details>
           <nav class="legal-links" aria-label="Informazioni legali">
             <a href="/legal/privacy">Privacy</a>
             <a href="/legal/terms">Termini</a>
@@ -535,11 +620,13 @@
         </div>
       </div>
     </footer>
+    <!-- /block -->
 
     <!-- BOTTOM BAR FLOATING -->
+    <!-- block: bottom-bar -->
     <nav id="bottom-bar" aria-label="Navigazione rapida mobile">
       <div class="bottom-bar-container">
-        <a href="/" class="btn" aria-current="page">
+        <a aria-current="page" class="btn">
           <i class="icon house-fill" aria-hidden="true"></i>
           <span>Home</span>
         </a>
@@ -555,5 +642,7 @@
         </a>
       </div>
     </nav>
+    <!-- /block -->
+    <script type="module" src="/nav.js"></script>
   </body>
 </html>

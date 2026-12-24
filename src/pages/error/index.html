@@ -2,12 +2,17 @@
 <html lang="it">
   <head>
     <meta charset="UTF-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'inline-speculation-rules'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'"
+    />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="robots" content="noindex, follow" />
     <title id="page-title">404 - Pagina non trovata</title>
     <link rel="stylesheet" href="/error/error.css" />
   </head>
   <body>
+    <script src="/preferences.js"></script>
     <a href="#main" id="skip-link">Salta al contenuto principale</a>
 
     <main id="main" tabindex="-1">

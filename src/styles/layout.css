@@ -135,10 +135,6 @@ main > section:last-of-type > .section-closing .btn.primary:focus-visible {
   margin: 0;
 }
 
-.closing-note {
-  font-size: var(--font-size-sm);
-}
-
 /* ------------------------------
    LIST LAYOUT
 ------------------------------ */
@@ -177,5 +173,14 @@ main > section:last-of-type > .section-closing .btn.primary:focus-visible {
     > .section-closing
     .btn.primary:not([aria-disabled='true'], :disabled):hover:focus-visible {
     outline-color: var(--color-text-on-primary);
+  }
+}
+
+/* A short list sits beside its heading once there is room, instead of one wide sparse row. */
+@media (min-width: 1024px) {
+  .section-inner:has(> .service-list) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    align-items: start;
   }
 }

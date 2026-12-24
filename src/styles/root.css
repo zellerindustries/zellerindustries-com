@@ -15,7 +15,7 @@
   --color-surface: #171719;
   /* Off-white at about 14:1 on the ground: pure cream glared. */
   --color-text: #e0dcd6;
-  --color-text-muted: #aaa69f;
+  --color-text-muted: #bfbab2;
   --color-primary: #cc6600;
   /* Text on orange fills, every mode. */
   --color-text-on-primary: #0b0b0c;
@@ -33,7 +33,7 @@
   --font-secondary: 'Oxanium', system-ui, 'Segoe UI', sans-serif;
   --font-logo: 'Orbitron', sans-serif;
   --font-size-xs: 0.75rem;
-  --font-size-sm: max(0.875rem, calc(var(--font-size-base) / var(--ratio)));
+  --font-size-sm: 0.9375rem;
   --font-size-base: 1.125rem;
   --font-size-md: 1.25rem;
   --font-size-lg: calc(var(--font-size-base) * var(--ratio));
@@ -87,6 +87,9 @@
   --transition-fast: 0.2s var(--ease);
   --transition-base: 0.3s var(--ease);
   --transition-press: 0.08s var(--ease);
+  /* Entrance timings: one hero step, and one drawn rule or page wipe. */
+  --motion-step: 0.4s;
+  --motion-draw: 0.25s;
 
   /* Layout */
   --max-width: 1200px;

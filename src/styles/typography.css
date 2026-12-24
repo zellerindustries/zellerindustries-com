@@ -63,6 +63,7 @@ h2 {
 }
 
 h3 {
+  text-transform: none;
   font-size: var(--font-size-md);
   line-height: var(--line-height-heading);
   color: var(--color-text);

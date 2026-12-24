@@ -1,0 +1,151 @@
+/* ==========================================================================
+   ZELLER INDUSTRIES — Motion
+   Brutalist motion is mechanical: blocks snap, rules draw, nothing fades or
+   floats. All of it is opt-in, so reduced motion gets the still page.
+   ========================================================================== */
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Page changes wipe the content in while the header and bottom bar hold still. */
+  @view-transition {
+    navigation: auto;
+  }
+
+  #site-header {
+    view-transition-name: site-header;
+  }
+
+  ::view-transition-old(root) {
+    animation: none;
+  }
+
+  ::view-transition-new(root) {
+    animation: wipe-in var(--motion-draw) var(--ease);
+  }
+
+  /* Home: the five steps run once, top to bottom, like a build. */
+  .hero-process li {
+    position: relative;
+  }
+
+  .hero-process li::after {
+    content: '';
+    position: absolute;
+    top: -1px;
+    left: 0;
+    width: 100%;
+    height: var(--rule-width);
+    background: var(--color-primary);
+    transform-origin: left;
+    animation: draw var(--motion-draw) var(--ease) both;
+  }
+
+  .hero-process li::before {
+    animation: run-step var(--motion-step) steps(1, end) both;
+  }
+
+  /* One number per step; the delay is derived from it once. */
+  .hero-process li::before,
+  .hero-process li::after {
+    animation-delay: calc(var(--motion-step) * var(--step, 0));
+  }
+
+  .hero-process li:nth-child(2) {
+    --step: 1;
+  }
+
+  .hero-process li:nth-child(3) {
+    --step: 2;
+  }
+
+  .hero-process li:nth-child(4) {
+    --step: 3;
+  }
+
+  .hero-process li:nth-child(5) {
+    --step: 4;
+  }
+
+  /* A block cursor blinks a few times after the headline, then leaves. */
+  #hero-title::after {
+    content: '' / '';
+    display: inline-block;
+    width: 0.45em;
+    height: 0.8em;
+    margin-inline-start: 0.15em;
+    background: var(--color-primary);
+    animation: blink 1s steps(1, end) 4 forwards;
+  }
+
+  /* An orange bar is drawn under each section heading as it scrolls into view. */
+  @supports (animation-timeline: view()) {
+    main .section-head::after {
+      content: '';
+      width: var(--spacing-lg);
+      height: var(--shadow-offset);
+      background: var(--color-primary);
+      transform-origin: left;
+      animation: draw linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 30%;
+    }
+
+    .section-closing .section-head::after {
+      display: none;
+    }
+  }
+
+  /* Pointing at something answers at once: the icon cell fills and lifts. */
+  .item-icon,
+  .link-row .link-arrow {
+    transition:
+      transform var(--transition-press),
+      box-shadow var(--transition-press),
+      color var(--transition-press),
+      background-color var(--transition-press);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
+  .item:has(a):hover .item-icon {
+    color: var(--color-text-on-primary);
+    background: var(--color-primary);
+    transform: translate(-3px, -3px);
+    box-shadow: 3px 3px 0 var(--color-rule);
+  }
+
+  .link-row:hover .link-arrow {
+    transform: translateX(4px);
+  }
+}
+
+@keyframes draw {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes run-step {
+  0%,
+  100% {
+    color: var(--clr-primary-text);
+    background: transparent;
+  }
+
+  1% {
+    color: var(--color-text-on-primary);
+    background: var(--color-primary);
+  }
+}
+
+@keyframes wipe-in {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+}
+
+@keyframes blink {
+  50%,
+  100% {
+    opacity: 0;
+  }
+}

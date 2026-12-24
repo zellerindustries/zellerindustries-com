@@ -175,6 +175,42 @@ footer > * {
 }
 
 /* --------------------------------------------------------------------------
+   DISPLAY PREFERENCES
+   -------------------------------------------------------------------------- */
+
+.preferences summary {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  gap: var(--space-2xs);
+  cursor: pointer;
+}
+
+.preferences-fields {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-sm);
+  padding-block: var(--spacing-xs);
+  text-align: start;
+}
+
+.preferences-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2xs);
+}
+
+.preferences-field select {
+  min-height: 44px;
+}
+
+.preferences summary:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+  color: var(--color-text);
+}
+
+/* --------------------------------------------------------------------------
    FOCUS (ungated: keyboard and assistive tech, not touch)
    -------------------------------------------------------------------------- */
 
@@ -199,4 +235,13 @@ footer > * {
     text-decoration: underline;
     text-underline-offset: 4px;
   }
+}
+
+/* Current page in the footer: weight and a bar, so it is not colour alone. */
+:is(.footer-links, .legal-links) a[aria-current='page'] {
+  color: var(--color-text);
+  font-weight: var(--font-weight-semibold);
+  text-decoration: none;
+  box-shadow: inset 3px 0 0 var(--color-primary);
+  padding-inline-start: var(--spacing-xs);
 }
