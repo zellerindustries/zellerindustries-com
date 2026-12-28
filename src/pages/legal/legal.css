@@ -27,16 +27,8 @@ body {
   --legal-max-width: 75ch;
   --legal-indent: 2rem; /* Increased to ensure text clears the numbers */
 
-  /* Force standard UI font and increase base size for long-form reading */
-  font-family:
-    system-ui,
-    -apple-system,
-    BlinkMacSystemFont,
-    'Segoe UI',
-    Roboto,
-    Helvetica,
-    Arial,
-    sans-serif;
+  /* Body font at a larger base size for long-form reading */
+  font-family: var(--font-primary);
   font-size: 1.05rem;
   line-height: 1.65;
   color: var(--doc-text-main);
@@ -224,7 +216,7 @@ body {
 #legal-document .legal-body > section > h2 + ol > li > ol > li {
   counter-increment: subclause-counter;
   position: relative;
-  padding-left: calc(var(--legal-indent) + 0.5rem);
+  padding-left: calc(var(--legal-indent) + 1rem);
   margin-bottom: 0.5rem;
 }
 

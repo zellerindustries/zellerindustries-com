@@ -39,6 +39,8 @@
   --font-size-lg: calc(var(--font-size-base) * var(--ratio));
   --font-size-xl: calc(var(--font-size-base) * var(--ratio) * var(--ratio));
   --font-size-xxl: calc(var(--font-size-base) * var(--ratio) * var(--ratio) * var(--ratio));
+  /* INDUSTRIES in the wordmark, relative to ZELLER. */
+  --font-size-logo-sub: 0.66em;
   --font-weight-regular: 400;
   --font-weight-medium: 500;
   --font-weight-semibold: 600;

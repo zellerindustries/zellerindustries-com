@@ -42,6 +42,7 @@
 }
 
 .bio-title-line.accent {
+  font-size: var(--font-size-logo-sub);
   color: var(--clr-primary-text);
 }
 
