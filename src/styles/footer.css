@@ -65,6 +65,7 @@ footer > * {
 
 .footer-brand .logo-industries {
   display: block;
+  font-size: var(--font-size-logo-sub);
   color: var(--clr-primary-text);
 }
 
