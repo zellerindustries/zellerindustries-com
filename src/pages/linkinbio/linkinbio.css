@@ -45,6 +45,14 @@
   color: var(--clr-primary-text);
 }
 
+.bio-tagline {
+  margin: var(--spacing-xs) 0 0;
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+  text-align: start;
+  text-wrap: balance;
+}
+
 /* --- Groups ---
    The shared layout gives main section padding and alternate bands; this page is
    one short column, so both are reset here. */
@@ -70,11 +78,21 @@
   color: var(--color-text-muted);
 }
 
-/* --- Footer: plain line under the column, no full-width band --- */
+/* --- Footer: plain line under the column, aligned with it, no full-width band --- */
 .bio #site-footer {
-  padding-block: var(--spacing-md);
+  padding: var(--spacing-md) 0;
   border-top: var(--rule-thin);
   background: none;
+  text-align: start;
+}
+
+.bio #site-footer > * {
+  padding-inline: 0;
+  text-align: start;
+}
+
+.bio .legal-links {
+  justify-content: flex-start;
 }
 
 /* Narrow phones: shrink logo and name so the brand never breaks mid-word. */
