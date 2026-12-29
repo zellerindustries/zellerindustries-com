@@ -70,7 +70,7 @@ Sì, anche per aggiornare o modernizzare quello che hai già. Si parte da un’a
 
 ### Cos’è una base riutilizzabile?
 
-È software che abbiamo già costruito e che adattiamo al tuo caso, come Minimaz per i siti web. Se serve qualcosa di diverso, lo sviluppiamo su misura.
+È software che abbiamo già costruito e che adattiamo al tuo caso, come minimaz per i siti web. Se serve qualcosa di diverso, lo sviluppiamo su misura.
 
 ### Come si svolge un progetto?
 
@@ -144,7 +144,7 @@ Per telefono, su WhatsApp o con il modulo di contatto, dove puoi richiedere l’
 
 Partiamo da software già costruito e lo adattiamo al caso del cliente. Quando serve qualcosa di diverso, lo sviluppiamo su misura.
 
-* Minimaz: generatore di siti statici, base dei siti web di Zeller Industries, incluso questo
+* minimaz: generatore di siti statici, base dei siti web di Zeller Industries, incluso questo
 * Menu digitale: un menu online per la ristorazione, pensato per essere riusato da più ristoranti
 
 ## Competenze
