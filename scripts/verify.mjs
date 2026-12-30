@@ -2,7 +2,15 @@
 import { execFileSync } from 'node:child_process';
 import { root } from './routes.mjs';
 
-const steps = ['icons', 'format:check', 'lint', 'layout:check', 'sitemap:check', 'check:pages'];
+const steps = [
+  'icons',
+  'format:check',
+  'lint',
+  'layout:check',
+  'sitemap:check',
+  'check:pages',
+  'robots:check',
+];
 const manager = process.env.npm_execpath;
 const viaNode = /\.[cm]?js$/.test(manager);
 

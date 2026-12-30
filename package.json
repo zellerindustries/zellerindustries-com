@@ -33,6 +33,7 @@
     "sitemap": "node scripts/sitemap.mjs",
     "sitemap:check": "node scripts/sitemap.mjs --check",
     "check:pages": "mz b --overwrite && node scripts/check-pages.mjs",
+    "robots:check": "node scripts/robots.mjs public",
     "verify": "node scripts/verify.mjs"
   },
   "dependencies": {

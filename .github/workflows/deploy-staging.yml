@@ -37,6 +37,8 @@ jobs:
           set -euo pipefail
           test -d dist
           test -f dist/index.html
+      - name: Hide from search engines
+        run: node scripts/robots.mjs hidden
       - name: Upload build artifact
         uses: actions/upload-artifact@v7
         with:

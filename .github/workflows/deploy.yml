@@ -37,6 +37,7 @@ jobs:
           set -euo pipefail
           test -d dist
           test -f dist/index.html
+          node scripts/robots.mjs public
       - name: Upload build artifact
         uses: actions/upload-artifact@v7
         with:

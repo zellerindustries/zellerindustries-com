@@ -56,7 +56,7 @@ pnpm run icons        # rebuild the icon font subset
 ## CSS & UI/UX conventions
 
 - **Short lists** use `ul.service-list` as a direct child of `.section-inner`, which puts them beside the heading from 1024px. Don't use an `.item-grid` of title-only cells. A single featured project uses `.item-grid.feature`.
-- **`__ROBOTS__`** in `minimaz.config.json` feeds the `googlebot` meta on every page and ships to production: keep it `index, follow`.
+- **`__ROBOTS__`** in `minimaz.config.json` feeds the `googlebot` meta on every page and ships to production: keep it `index, follow`. `scripts/robots.mjs` stops the production deploy if a sitemap page is hidden, and hides every page of staging.
 - **Tokens only.** Every color, spacing, font size, radius or timing comes from `root.css`. If a value is missing, add the token there. A hardcoded color silently opts out of the light, high-contrast and reduced-motion overrides in `prefers.css`. Add a matching override there when a new color token needs one.
 - **Transitions** use `--transition-fast`/`--transition-base` and `--ease`; no new durations or curves per component.
 - **Visible copy is for people.** Plain Italian, "noi" and "tu", no third-person company name in answers, no stacked jargon ("scalabili e performanti"). Wording for search engines and AI goes in titles, descriptions, JSON-LD and `llms.txt`; FAQ JSON-LD still matches the visible answer. `h3` is sentence case, `h1`/`h2` uppercase.
